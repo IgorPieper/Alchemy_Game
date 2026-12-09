@@ -1,0 +1,884 @@
+{
+  "res://assets/elements/acid_rain.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/acid_rain-40072ec7.res",
+    "sha256": "f10e4548523b237a8c4fc303bb99d5e77cd5d0de66f13122bd744c2e211286e0"
+  },
+  "res://assets/elements/aquarium.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1312.0,
+      1199.0
+    ],
+    "resource": "res://assets/render_cache/aquarium-9669d72c.res",
+    "sha256": "aba772c2932c47f60d570b22349b134db731bd5a90afd1a2ba7970de5888b86a"
+  },
+  "res://assets/elements/ash.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/ash-d2a53f41.res",
+    "sha256": "163c91832f622e0cf5363eebdac92c359a0cff21eedc7f304fe3a1bbe77ffae1"
+  },
+  "res://assets/elements/basalt.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/basalt-1b6cb288.res",
+    "sha256": "fa8cf8d443a0f8fca6707bdcfd7df236fd147bae2dfdcc261582858a4ca39d3b"
+  },
+  "res://assets/elements/bedrock.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/bedrock-5b64de49.res",
+    "sha256": "cd181c6b48c2bdb4bf687849e6fedc0965915a15b7bb940fd2836ed422358ff7"
+  },
+  "res://assets/elements/black_dye.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/black_dye-325cc837.res",
+    "sha256": "8547ff9234228c118f7eaa37c67380354043633e06ffd194daf81e7e4083ad59"
+  },
+  "res://assets/elements/black_soil.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/black_soil-b02421b7.res",
+    "sha256": "eaf1e5c82c3599c42c742f7bc4567880819f735b072309a52095e3e9f9b26114"
+  },
+  "res://assets/elements/boiling_water.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/boiling_water-49d79442.res",
+    "sha256": "51bb5936f120ff271ebb13752cc14d2e603e01d01de94c324733c5db2dcd6438"
+  },
+  "res://assets/elements/brick.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/brick-f0567e9b.res",
+    "sha256": "81905c7f0c23e266b0367d2c93116f3cd19f47162174bdd5dbb2d111672dd0ef"
+  },
+  "res://assets/elements/clay.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/clay-f07945cb.res",
+    "sha256": "1f02ae7c7584b256b1a3796e1fd01fbb3b8fbef046403e5dfe41a91fd78c1a8d"
+  },
+  "res://assets/elements/cloud.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/cloud-fb979a55.res",
+    "sha256": "c5a67cf9076d81888ce5395b8bd03c4654782c1891897d12e38388472e848c42"
+  },
+  "res://assets/elements/dirt.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/dirt-fe4a0bb7.res",
+    "sha256": "283fccc2f7efae26afe6e374d9de54d08b7bcb8c331c1b0f7e3c1f4587905109"
+  },
+  "res://assets/elements/dust.png": {
+    "modified": 1796683339,
+    "original_size": [
+      768.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/dust-3b58cc39.res",
+    "sha256": "296e0e0306b42b00955a01e7741fd460b8cdfb46ddc534fdc0f9a1dddb2ffed1"
+  },
+  "res://assets/elements/energy.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1287.0,
+      1222.0
+    ],
+    "resource": "res://assets/render_cache/energy-0dd7360c.res",
+    "sha256": "cd7f5ee88aed168021df04715f2c994fee27df7282f69668d135da6793971327"
+  },
+  "res://assets/elements/fire.png": {
+    "modified": 1796664100,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/fire-a1519ddc.res",
+    "sha256": "d133f0d6f925649043858405f7906c0efc6f75869affa201fdcfe8aaa9a9e78a"
+  },
+  "res://assets/elements/flint.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/flint-59d6cb49.res",
+    "sha256": "7ed66e705cc27447ea9a04d03056cbe9a74a97c5375e8cc0e3b44c953efb8238"
+  },
+  "res://assets/elements/fog.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/fog-8f3769e9.res",
+    "sha256": "22e81c29fdf9c8c9bb827ca09d479e5208f9bc018a708d65fa55ca4868b05935"
+  },
+  "res://assets/elements/gale.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/gale-20f3f5b0.res",
+    "sha256": "d395c6f74b673e802e5d25a7fec139d130069eedebe5492953da6af8b3772261"
+  },
+  "res://assets/elements/geyser.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/geyser-1b5c686b.res",
+    "sha256": "052562e8edb40b4a9f36c827b53e3ec3b08b809175169e93d767a8caf3cc7c8b"
+  },
+  "res://assets/elements/glass.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/glass-891e6f9e.res",
+    "sha256": "754546132d02027e9a0f6f33d74c2283266794691eb18dcaf3682056886b1a0f"
+  },
+  "res://assets/elements/gravel.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/gravel-e9cf78b4.res",
+    "sha256": "6b6ee6bc730c34b69f7c651ae868efc9bde176198ba3f4faac27f7b4975dcf39"
+  },
+  "res://assets/elements/heat.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/heat-c790aae8.res",
+    "sha256": "31c156dc81022a5c4404ad99241a408c61a3d2d1f834e6e495216246d10c676e"
+  },
+  "res://assets/elements/hot_springs.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/hot_springs-8f12213f.res",
+    "sha256": "1b393c63f39d2710b27814d9ff8f7058c352d652a680763083c52be1232c5997"
+  },
+  "res://assets/elements/hourglass.png": {
+    "modified": 1796664161,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/hourglass-a6e93654.res",
+    "sha256": "1e711d6627929d58479f84817da0f93005978f10497b02055cc1834de65b6ea4"
+  },
+  "res://assets/elements/lava.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/lava-af2f961e.res",
+    "sha256": "0e149049746d147f8416e74dc81cf004d7e35fda4e7e73cf4377d9951a7ff926"
+  },
+  "res://assets/elements/magma.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/magma-0661a6fc.res",
+    "sha256": "1d2b7aec3bda65364af26416b01b09a0789dd66ce7b621414a76e5d04c310c60"
+  },
+  "res://assets/elements/mud.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/mud-60de8971.res",
+    "sha256": "ba0f4843104ec00c8ab4274741e16304130a275beb041b8c9df9ce8677d29b7a"
+  },
+  "res://assets/elements/mud_brick.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/mud_brick-aa748615.res",
+    "sha256": "238868ed2979d262fc5a3f2d931b6d4cb97bbde393f576c56f1c7d8a88952b46"
+  },
+  "res://assets/elements/obsidian.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/obsidian-a7c5d212.res",
+    "sha256": "27651a1e49f31a616ad442068f1097c5a7ece6033f4af98ae38a968dbfee9348"
+  },
+  "res://assets/elements/peat.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/peat-bcd4195f.res",
+    "sha256": "81bd62609a005b98046c906cda6f1abd20d60f122315aa5d60105193829b2b32"
+  },
+  "res://assets/elements/pond.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/pond-e559f7e4.res",
+    "sha256": "e82951e6522207bbfdb141fc6af1e66be4f1eac6f5f90f72c64e56f14ce1253f"
+  },
+  "res://assets/elements/pot.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/pot-f748fbd7.res",
+    "sha256": "a43802094385c7f390c72b90fa073788a399360c145f619c3a1a90a6b6fb571f"
+  },
+  "res://assets/elements/pressure.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/pressure-12800d0c.res",
+    "sha256": "301c5a6e1bfd6c5070816000122dee7f59be25ea8b604d4386d4431b48519807"
+  },
+  "res://assets/elements/puddle.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/puddle-765fef4f.res",
+    "sha256": "45798369abedaededad04690a0e28f97100236f9d2e2a7a63d25c8fab983ae3b"
+  },
+  "res://assets/elements/quartz.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/quartz-27648989.res",
+    "sha256": "f605ff504d2f8d4ab137dae27eb8c30b9e31e5e9d4d18176782eb3d71b6220fc"
+  },
+  "res://assets/elements/rain.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/rain-50efe674.res",
+    "sha256": "a05d5a9219c6e5180bb2c14000113f176475daa01d8accc03b352a3ec875dd6c"
+  },
+  "res://assets/elements/rainwater.png": {
+    "modified": 1796647836,
+    "original_size": [
+      100.0,
+      100.0
+    ],
+    "resource": "res://assets/render_cache/rainwater-42e28f7f.res",
+    "sha256": "84a198d575685466b307ea61947d19f8f0523d2f51404ce3e788f775f7e85c3e"
+  },
+  "res://assets/elements/rock.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/rock-34701237.res",
+    "sha256": "0c4c12ac5d81c8ed777292486a6f4ad271536fb35b01c379556a79d12a0e3ebb"
+  },
+  "res://assets/elements/sand.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/sand-c3559764.res",
+    "sha256": "a44b765a91014a2b3bee28ce161173e02355c503f6504b6b323d854a0d9a9313"
+  },
+  "res://assets/elements/sandstone.png": {
+    "modified": 1796683339,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/sandstone-5256ac4d.res",
+    "sha256": "60eaa04d4e9848d0fc8431b6adc6ce089d42d46bdf630a29106746465921fcc0"
+  },
+  "res://assets/elements/sandstorm.png": {
+    "modified": 1796683340,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/sandstorm-3996e897.res",
+    "sha256": "2dbbcb246c4ad24434b18cb49985768ec34970c15c269369d54742bde43e7ed8"
+  },
+  "res://assets/elements/smog.png": {
+    "modified": 1796683340,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/smog-f0a98d07.res",
+    "sha256": "f39bc62b35191052451f1b0d4e0082e503e657254a8373eeca9a05646d07865e"
+  },
+  "res://assets/elements/smoke.png": {
+    "modified": 1796683340,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/smoke-5e0f860b.res",
+    "sha256": "601c8f89bcb8623c433febccdf26750b494362a8a9634cee806854bf1c6f6596"
+  },
+  "res://assets/elements/spark.png": {
+    "modified": 1796683340,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/spark-1c5314b3.res",
+    "sha256": "a23e045577e7aaa5fa13354c0ac12a8f25951a78401c8c1ebf78273abdb79836"
+  },
+  "res://assets/elements/steam.png": {
+    "modified": 1796683340,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/steam-dc7c0a1b.res",
+    "sha256": "c46c72b12f5518dd92c8b8af025e56fb693d0daab44eda11ae1d3604173f39f6"
+  },
+  "res://assets/elements/stone.png": {
+    "modified": 1796683340,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/stone-e52f466a.res",
+    "sha256": "3ad80053cb05f8076e3e6ec174c7280e5cd6700ec1fa68e0d5f245d2d35a8291"
+  },
+  "res://assets/elements/stone_brick.png": {
+    "modified": 1796683340,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/stone_brick-7187e55e.res",
+    "sha256": "d642e4cf5cf3db5d88f0ba9a9d33759a30ff588ef473c1dedb992f6a885c240d"
+  },
+  "res://assets/elements/storm.png": {
+    "modified": 1796683340,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/storm-45067275.res",
+    "sha256": "58124d042befe2a048ed0cecbcb60e2490a67ea53ff4bb7b4c422fb9989dfc37"
+  },
+  "res://assets/elements/terrarium.png": {
+    "modified": 1796683340,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/terrarium-9fb5bf7a.res",
+    "sha256": "82d808c2c5c1d571a3cdae7e18a5b2cdfebc2e972f89eefb4cbe390f5eb8567a"
+  },
+  "res://assets/elements/tornado.png": {
+    "modified": 1796683340,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/tornado-6bc84446.res",
+    "sha256": "3254509cc5182f1d9621cd4c244c8dfb070f34f18b9169fa1ecf04fd6ca44763"
+  },
+  "res://assets/elements/water.png": {
+    "modified": 1796664198,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/water-f51b25f4.res",
+    "sha256": "07dfe2163795c7382526259dfecfe2ac784b6f79130f6ed186b9b72faaf78ab6"
+  },
+  "res://assets/elements/water_garden.png": {
+    "modified": 1796683340,
+    "original_size": [
+      1535.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/water_garden-4206c91e.res",
+    "sha256": "58665fd73db180ead053119dc58c54c04c1b85ce476d794406ad45c6a65e29e8"
+  },
+  "res://assets/elements/wind.png": {
+    "modified": 1796683340,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/wind-4936cc36.res",
+    "sha256": "e5ef9e4b54fccd3a2bdea7f61eb27c0dcb498063fee25ebdc4e37ec9e479fff5"
+  },
+  "res://data/custom_icons/custom_amphora.png": {
+    "modified": 1796781580,
+    "original_size": [
+      1282.0,
+      1227.0
+    ],
+    "resource": "res://assets/render_cache/custom_amphora-1c67c227.res",
+    "sha256": "8f210bfb20b40701fac716101a21cdabb7ddae99afa3f87bad43da737e77be55"
+  },
+  "res://data/custom_icons/custom_archipelago.png": {
+    "modified": 1796780431,
+    "original_size": [
+      1261.0,
+      1247.0
+    ],
+    "resource": "res://assets/render_cache/custom_archipelago-e6739f62.res",
+    "sha256": "f7b7f5372e859d0bb96b94c30f9d2d043c04e4a477431f6e448649ac19d24b41"
+  },
+  "res://data/custom_icons/custom_avalanche.png": {
+    "modified": 1796818248,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_avalanche-1438c15b.res",
+    "sha256": "2a363802d8a44f21e4d56b0560d954e023e05d01d6ed113c7002c736151e4962"
+  },
+  "res://data/custom_icons/custom_beach.png": {
+    "modified": 1796817822,
+    "original_size": [
+      1774.0,
+      887.0
+    ],
+    "resource": "res://assets/render_cache/custom_beach-60c9f26e.res",
+    "sha256": "8ce3b57d579fda3f128bc34beb28079a0f735b9bfb2c6645520762ae765ead83"
+  },
+  "res://data/custom_icons/custom_blizzard.png": {
+    "modified": 1796780542,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_blizzard-936f0eb1.res",
+    "sha256": "524044d0f4e9a391318d940e0d6101de82d6f4662e2a7c986d694da1dc136754"
+  },
+  "res://data/custom_icons/custom_bottle.png": {
+    "modified": 1796751064,
+    "original_size": [
+      1024.0,
+      1536.0
+    ],
+    "resource": "res://assets/render_cache/custom_bottle-7d2003e4.res",
+    "sha256": "cb2486fee7c20c5147a058df70b2fa79f0656ecb61aa20745644d9f647ec7ab7"
+  },
+  "res://data/custom_icons/custom_boulder.png": {
+    "modified": 1796750666,
+    "original_size": [
+      724.0,
+      724.0
+    ],
+    "resource": "res://assets/render_cache/custom_boulder-647924d6.res",
+    "sha256": "2359ca5632741307a4083ec49d3e3f9c3c3b687499fa23e7dbe63e3a7882643e"
+  },
+  "res://data/custom_icons/custom_cold.png": {
+    "modified": 1796781043,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_cold-b5b03898.res",
+    "sha256": "a17eee4e50884dbd384311a08dc1c28e17a7f9a04a575a90b2068adb98599c42"
+  },
+  "res://data/custom_icons/custom_desert.png": {
+    "modified": 1796737844,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_desert-5420bf5d.res",
+    "sha256": "79cdd4e2b4715b5a32316aff23c72c3bc7166ef2c681a4b340db5bee409cbe31"
+  },
+  "res://data/custom_icons/custom_dunes.png": {
+    "modified": 1796735311,
+    "original_size": [
+      1763.0,
+      892.0
+    ],
+    "resource": "res://assets/render_cache/custom_dunes-0f6a377f.res",
+    "sha256": "48878d0f7d9312517f3051ffc91d1a220d57689848fa7a249252e51677e53b6a"
+  },
+  "res://data/custom_icons/custom_explosion.png": {
+    "modified": 1796816953,
+    "original_size": [
+      1282.0,
+      1227.0
+    ],
+    "resource": "res://assets/render_cache/custom_explosion-c1b53986.res",
+    "sha256": "a266c0622b40e96b8c749d83248122c2f6190dc93ae6c4d2c83c7ad086619c61"
+  },
+  "res://data/custom_icons/custom_floe.png": {
+    "modified": 1796816258,
+    "original_size": [
+      1619.0,
+      972.0
+    ],
+    "resource": "res://assets/render_cache/custom_floe-0d1a2b67.res",
+    "sha256": "feeb0ef8760812227f94aca7ca664f70403fb628a6007a1addc9e163d58572b6"
+  },
+  "res://data/custom_icons/custom_glacier.png": {
+    "modified": 1796816696,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_glacier-cb0587b0.res",
+    "sha256": "14d5f79ada3b85e2b567e7d412d28aa04f2b9e7db9e6e26b98f7e0817ba29055"
+  },
+  "res://data/custom_icons/custom_hail.png": {
+    "modified": 1796815877,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_hail-6bce7d26.res",
+    "sha256": "4b634b6319f3d82f3c3dfb647346c22949deaab4e272aed4ad586a1093fd29f7"
+  },
+  "res://data/custom_icons/custom_hill.png": {
+    "modified": 1796750035,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_hill-2c8c2ea1.res",
+    "sha256": "a8e97bf36887a64414eed62e846ca9814a12071ee471aa05d5c2e467f092318b"
+  },
+  "res://data/custom_icons/custom_ice.png": {
+    "modified": 1796815519,
+    "original_size": [
+      1282.0,
+      1227.0
+    ],
+    "resource": "res://assets/render_cache/custom_ice-d8944317.res",
+    "sha256": "0493cd675fbfb41f5d5858a6b15c1106c1e79710f6d572c7d6d89872bf3dc5b1"
+  },
+  "res://data/custom_icons/custom_iceberg.png": {
+    "modified": 1796817146,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_iceberg-47996169.res",
+    "sha256": "fe0499de70b617cf004574feb6c1f0de692a3609d4b6ba86faa61356933728da"
+  },
+  "res://data/custom_icons/custom_igloo.png": {
+    "modified": 1796781384,
+    "original_size": [
+      1282.0,
+      1227.0
+    ],
+    "resource": "res://assets/render_cache/custom_igloo-0adaae1b.res",
+    "sha256": "661cb09c3d8ffe7b14920a1e08d9b63f833deabad9ceea8f8e2212a0c4923b71"
+  },
+  "res://data/custom_icons/custom_island.png": {
+    "modified": 1796780370,
+    "original_size": [
+      1774.0,
+      887.0
+    ],
+    "resource": "res://assets/render_cache/custom_island-80aad659.res",
+    "sha256": "db98d13b7f09c01e25eba92c8eeb9492bdc631f207e457d0eae07d5a17cf2089"
+  },
+  "res://data/custom_icons/custom_jar.png": {
+    "modified": 1796751151,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_jar-fdab5d45.res",
+    "sha256": "74d1091865f5f2bc88f59a1edb464bdf5b02313ffd593381b298cd0042e75036"
+  },
+  "res://data/custom_icons/custom_lake.png": {
+    "modified": 1796753543,
+    "original_size": [
+      1774.0,
+      887.0
+    ],
+    "resource": "res://assets/render_cache/custom_lake-42ceed99.res",
+    "sha256": "2cba1ffb8749dafd0ffe2e6adc8a4b468ba939685d1815a4ded4c4b945e671e2"
+  },
+  "res://data/custom_icons/custom_meadow.png": {
+    "modified": 1796749518,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_meadow-fbf2e04e.res",
+    "sha256": "c203ee1e532f27ae9d50a14ef9b457eed2987728bd9aa06fe789738b57a79c0d"
+  },
+  "res://data/custom_icons/custom_mountain.png": {
+    "modified": 1796750160,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_mountain-08eaf1d0.res",
+    "sha256": "83022778c7cd85ea2ef42fdf08018f4a2291572dd276f55c06935fc77eae1450"
+  },
+  "res://data/custom_icons/custom_mountain_range.png": {
+    "modified": 1796752364,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_mountain_range-05f8e113.res",
+    "sha256": "2a0104dac12118e8dc0bc71fe992a3e48bbc0741682f4b6229c1ce92caf2e0bf"
+  },
+  "res://data/custom_icons/custom_mudslide.png": {
+    "modified": 1796818378,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_mudslide-44e3ba30.res",
+    "sha256": "b0ebd0802e0173f2ed69b0dc784344be06cef76e7b6915d4cd8722730a966d6a"
+  },
+  "res://data/custom_icons/custom_oasis.png": {
+    "modified": 1796817410,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_oasis-f9283e31.res",
+    "sha256": "83c989ffd508037a49633da8711e329da6ec206889133e75508d1c95d929bd17"
+  },
+  "res://data/custom_icons/custom_ocean.png": {
+    "modified": 1796758620,
+    "original_size": [
+      1774.0,
+      887.0
+    ],
+    "resource": "res://assets/render_cache/custom_ocean-5ed80980.res",
+    "sha256": "3ac589d6fce3f1e92712e655bb12837744b2d2daec5594f8ddb01414fabf6f5b"
+  },
+  "res://data/custom_icons/custom_pumice.png": {
+    "modified": 1796780875,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_pumice-f6ace2c6.res",
+    "sha256": "eae3c5567f536d215608445352a4307dd2ae5b491f44a40ed178263b273be04c"
+  },
+  "res://data/custom_icons/custom_quagmire.png": {
+    "modified": 1796750482,
+    "original_size": [
+      1672.0,
+      941.0
+    ],
+    "resource": "res://assets/render_cache/custom_quagmire-d7808223.res",
+    "sha256": "36b4a98eb4af2bb61fdbc1dacfcfaff335c044e276dcb8e35a8cddf50f8c87bd"
+  },
+  "res://data/custom_icons/custom_quicksand.png": {
+    "modified": 1796750392,
+    "original_size": [
+      2048.0,
+      682.0
+    ],
+    "resource": "res://assets/render_cache/custom_quicksand-da343378.res",
+    "sha256": "de9fdc1978ac26f078e43f0eed4aa15342e3c7ae9f8ee0abd8c01fd7bc9da354"
+  },
+  "res://data/custom_icons/custom_river.png": {
+    "modified": 1796751554,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_river-8a2bd3a3.res",
+    "sha256": "92204db95ac5a633a67c96a22169d7736df684339dfbbaae609e51896f2dd731"
+  },
+  "res://data/custom_icons/custom_rockslide.png": {
+    "modified": 1796818501,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_rockslide-4fcf6e01.res",
+    "sha256": "8b5eb1ff4cae727ed471d98cc8fc58abaa54ee1e0438559c19282933432d44ac"
+  },
+  "res://data/custom_icons/custom_salt.png": {
+    "modified": 1796780043,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_salt-c5a4697c.res",
+    "sha256": "40b95ad76ef2c70f5cbe2e525c60b9b4b61735298a79eb615936ab3533a8557f"
+  },
+  "res://data/custom_icons/custom_sandstone_bricks.png": {
+    "modified": 1796685844,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_sandstone_bricks-b341fe23.res",
+    "sha256": "8daa438fe543e56b2307f238471d4654b9b6bd59d939eae3214893306597a537"
+  },
+  "res://data/custom_icons/custom_savanna.png": {
+    "modified": 1796752800,
+    "original_size": [
+      1774.0,
+      887.0
+    ],
+    "resource": "res://assets/render_cache/custom_savanna-d2d48c53.res",
+    "sha256": "1a63180ab71e38d6ea0ce0c3c0a221d11e8c244e6f749bdf97a26f13718e7f23"
+  },
+  "res://data/custom_icons/custom_sea.png": {
+    "modified": 1796757957,
+    "original_size": [
+      1774.0,
+      887.0
+    ],
+    "resource": "res://assets/render_cache/custom_sea-56c36033.res",
+    "sha256": "9e764b8ae5ac0aa0c6030eb23826e95b079902b4daa61b37ae896599ebed10cd"
+  },
+  "res://data/custom_icons/custom_snow.png": {
+    "modified": 1796780776,
+    "original_size": [
+      1597.0,
+      985.0
+    ],
+    "resource": "res://assets/render_cache/custom_snow-9da4baac.res",
+    "sha256": "6ef0810e8d8c56eb7dd85960ad9cdf7a24660f181eb40f5355aa3058a2c728d6"
+  },
+  "res://data/custom_icons/custom_snow_bricks.png": {
+    "modified": 1796781324,
+    "original_size": [
+      1378.0,
+      1142.0
+    ],
+    "resource": "res://assets/render_cache/custom_snow_bricks-f2f91b1c.res",
+    "sha256": "569e8939affa97fd883df38daf5e890fc29cb64691ac41639a76bb4c5f867e59"
+  },
+  "res://data/custom_icons/custom_snowball.png": {
+    "modified": 1796781480,
+    "original_size": [
+      1282.0,
+      1227.0
+    ],
+    "resource": "res://assets/render_cache/custom_snowball-5d8af536.res",
+    "sha256": "4ad013fe55a0a63c978ad3a399e7a6834b28c022035c64e88e7c684c25ab647a"
+  },
+  "res://data/custom_icons/custom_snowman.png": {
+    "modified": 1796817955,
+    "original_size": [
+      1199.0,
+      1312.0
+    ],
+    "resource": "res://assets/render_cache/custom_snowman-605d97b6.res",
+    "sha256": "4a73dd448aa5311c6b1a2a15e4a1381cc190bb54bdf810da2c8c416298526d42"
+  },
+  "res://data/custom_icons/custom_thermometer.png": {
+    "modified": 1796780952,
+    "original_size": [
+      1024.0,
+      1536.0
+    ],
+    "resource": "res://assets/render_cache/custom_thermometer-4c7feb06.res",
+    "sha256": "0e11cf0ac01b1febc4a4159f47c721683fd2055f8fc550d75d19cbb46dc7b35f"
+  },
+  "res://data/custom_icons/custom_volcano.png": {
+    "modified": 1796751437,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_volcano-b24e730e.res",
+    "sha256": "438135b737440294b514568032666f115a045848c2165e490547eb235651ffa5"
+  },
+  "res://data/custom_icons/custom_waterfall.png": {
+    "modified": 1796817649,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_waterfall-9cfbb322.res",
+    "sha256": "5559cce4674a2473706579c175317692cb755eafbff68821b28e59c8e1f3610b"
+  },
+  "res://data/custom_icons/custom_wave.png": {
+    "modified": 1796758706,
+    "original_size": [
+      1248.0,
+      1248.0
+    ],
+    "resource": "res://assets/render_cache/custom_wave-77a2fc23.res",
+    "sha256": "5d9ca96ff29675e2b7c875b81f2793f126330b5734c6d9737915b1d8e054a208"
+  },
+  "res://data/custom_icons/custom_whirlpool.png": {
+    "modified": 1796818762,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_whirlpool-b143824b.res",
+    "sha256": "f69b87a3a17105296be57e03a74aa2bc35d2790e900db69b2c4a0a8fe30e8f13"
+  }
+}

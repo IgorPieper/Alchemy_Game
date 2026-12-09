@@ -1,0 +1,63 @@
+name: Publish IKE Ultimate Alchemy 3.0 Basic Update
+on:
+  workflow_dispatch:
+  push:
+    branches: [releases/3.0]
+    paths: [.github/workflows/publish-windows-3.0.yml]
+permissions:
+  contents: write
+concurrency:
+  group: publish-alchemy-3.0
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Preserve source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare portable Godot tools
+        run: python tools/setup.py --windows-only
+      - name: Test gameplay, content and interface
+        shell: pwsh
+        run: ./tools/Test.ps1
+      - name: Export Windows 3.0
+        shell: pwsh
+        run: ./tools/Build.ps1 -Target Windows
+      - name: Package and verify release archive
+        run: python .github/scripts/package-windows.py
+      - name: Test the detached packaged application
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $detached = Join-Path $env:RUNNER_TEMP 'alchemy-3.0-detached/player'
+          New-Item -ItemType Directory -Force $detached | Out-Null
+          Expand-Archive -LiteralPath 'release-assets/IKE-Ultimate-Alchemy-3.0-Windows.zip' -DestinationPath $detached
+          $env:APPDATA = Join-Path $env:RUNNER_TEMP 'alchemy-3.0-clean-save'
+          $out = Join-Path $env:RUNNER_TEMP 'alchemy-smoke.out'
+          $err = Join-Path $env:RUNNER_TEMP 'alchemy-smoke.err'
+          $process = Start-Process -FilePath (Join-Path $detached 'IKE Ultimate Alchemy.exe') -ArgumentList '--headless','--quit-after','20' -WorkingDirectory $detached -WindowStyle Hidden -PassThru -Wait -RedirectStandardOutput $out -RedirectStandardError $err
+          if ($process.ExitCode -ne 0 -or ((Get-Content $out,$err) -match 'ERROR:')) { Get-Content $out,$err; throw 'Packaged application failed' }
+          $version = (Get-Item (Join-Path $detached 'IKE Ultimate Alchemy.exe')).VersionInfo.ProductVersion
+          if ($version -ne '3.0.0.0') { throw "Unexpected Windows version: $version" }
+      - name: Publish Basic Update
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $existing = gh release view v3.0 --json isDraft 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            if (-not ($existing | ConvertFrom-Json).isDraft) { throw 'Version 3.0 is already public; refusing to replace it.' }
+            gh release upload v3.0 release-assets/IKE-Ultimate-Alchemy-3.0-Windows.zip release-assets/IKE-Ultimate-Alchemy-3.0-Windows.zip.sha256 --clobber
+            if ($LASTEXITCODE -ne 0) { throw 'Draft asset upload failed' }
+          } else {
+            gh release create v3.0 release-assets/IKE-Ultimate-Alchemy-3.0-Windows.zip release-assets/IKE-Ultimate-Alchemy-3.0-Windows.zip.sha256 --target $env:GITHUB_SHA --title 'IKE Ultimate Alchemy 3.0 - Basic Update' --notes-file .github/release-notes-3.0.md --draft
+            if ($LASTEXITCODE -ne 0) { throw 'Release creation failed' }
+          }
+          gh release edit v3.0 --draft=false --latest
+          if ($LASTEXITCODE -ne 0) { throw 'Publication failed' }

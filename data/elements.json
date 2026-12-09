@@ -1,0 +1,373 @@
+[
+  {
+    "id": "water",
+    "name": "Woda",
+    "name_en": "Water",
+    "texture": "assets/elements/water.png",
+    "starter": true
+  },
+  {
+    "id": "fire",
+    "name": "Ogień",
+    "name_en": "Fire",
+    "texture": "assets/elements/fire.png",
+    "starter": true
+  },
+  {
+    "id": "dirt",
+    "name": "Ziemia",
+    "name_en": "Dirt",
+    "texture": "assets/elements/dirt.png",
+    "starter": true
+  },
+  {
+    "id": "wind",
+    "name": "Wiatr",
+    "name_en": "Wind",
+    "texture": "assets/elements/wind.png",
+    "starter": true
+  },
+  {
+    "id": "mud",
+    "name": "Błoto",
+    "name_en": "Mud",
+    "texture": "assets/elements/mud.png",
+    "starter": false
+  },
+  {
+    "id": "steam",
+    "name": "Para",
+    "name_en": "Steam",
+    "texture": "assets/elements/steam.png",
+    "starter": false
+  },
+  {
+    "id": "brick",
+    "name": "Cegła",
+    "name_en": "Brick",
+    "texture": "assets/elements/brick.png",
+    "starter": false
+  },
+  {
+    "id": "cloud",
+    "name": "Chmura",
+    "name_en": "Cloud",
+    "texture": "assets/elements/cloud.png",
+    "starter": false
+  },
+  {
+    "id": "sand",
+    "name": "Piasek",
+    "name_en": "Sand",
+    "texture": "assets/elements/sand.png",
+    "starter": false
+  },
+  {
+    "id": "storm",
+    "name": "Burza",
+    "name_en": "Storm",
+    "texture": "assets/elements/storm.png",
+    "starter": false
+  },
+  {
+    "id": "clay",
+    "name": "Glina",
+    "name_en": "Clay",
+    "texture": "assets/elements/clay.png",
+    "starter": false
+  },
+  {
+    "id": "fog",
+    "name": "Mgła",
+    "name_en": "Fog",
+    "texture": "assets/elements/fog.png",
+    "starter": false
+  },
+  {
+    "id": "dust",
+    "name": "Pył",
+    "name_en": "Dust",
+    "texture": "assets/elements/dust.png",
+    "starter": false
+  },
+  {
+    "id": "stone",
+    "name": "Kamień",
+    "name_en": "Stone",
+    "texture": "assets/elements/stone.png",
+    "starter": false
+  },
+  {
+    "id": "glass",
+    "name": "Szkło",
+    "name_en": "Glass",
+    "texture": "assets/elements/glass.png",
+    "starter": false
+  },
+  {
+    "id": "hourglass",
+    "name": "Klepsydra",
+    "name_en": "Hourglass",
+    "texture": "assets/elements/hourglass.png",
+    "starter": false
+  },
+  {
+    "id": "acid_rain",
+    "name": "Kwaśny Deszcz",
+    "name_en": "Acid Rain",
+    "texture": "assets/elements/acid_rain.png",
+    "starter": false
+  },
+  {
+    "id": "puddle",
+    "name": "Kałuża",
+    "name_en": "Puddle",
+    "texture": "assets/elements/puddle.png",
+    "starter": false
+  },
+  {
+    "id": "gravel",
+    "name": "Żwir",
+    "name_en": "Gravel",
+    "texture": "assets/elements/gravel.png",
+    "starter": false
+  },
+  {
+    "id": "obsidian",
+    "name": "Obsydian",
+    "name_en": "Obsidian",
+    "texture": "assets/elements/obsidian.png",
+    "starter": false
+  },
+  {
+    "id": "sandstorm",
+    "name": "Burza Piaskowa",
+    "name_en": "Sandstorm",
+    "texture": "assets/elements/sandstorm.png",
+    "starter": false
+  },
+  {
+    "id": "terrarium",
+    "name": "Terrarium",
+    "name_en": "Terrarium",
+    "texture": "assets/elements/terrarium.png",
+    "starter": false
+  },
+  {
+    "id": "rain",
+    "name": "Deszcz",
+    "name_en": "Rain",
+    "texture": "assets/elements/rain.png",
+    "starter": false
+  },
+  {
+    "id": "lava",
+    "name": "Lawa",
+    "name_en": "Lava",
+    "texture": "assets/elements/lava.png",
+    "starter": false
+  },
+  {
+    "id": "geyser",
+    "name": "Gejzer",
+    "name_en": "Geyser",
+    "texture": "assets/elements/geyser.png",
+    "starter": false
+  },
+  {
+    "id": "spark",
+    "name": "Iskra",
+    "name_en": "Spark",
+    "texture": "assets/elements/spark.png",
+    "starter": false
+  },
+  {
+    "id": "tornado",
+    "name": "Tornado",
+    "name_en": "Tornado",
+    "texture": "assets/elements/tornado.png",
+    "starter": false
+  },
+  {
+    "id": "smoke",
+    "name": "Dym",
+    "name_en": "Smoke",
+    "texture": "assets/elements/smoke.png",
+    "starter": false
+  },
+  {
+    "id": "aquarium",
+    "name": "Akwarium",
+    "name_en": "Aquarium",
+    "texture": "assets/elements/aquarium.png",
+    "starter": false
+  },
+  {
+    "id": "rock",
+    "name": "Skała",
+    "name_en": "Rock",
+    "texture": "assets/elements/rock.png",
+    "starter": false
+  },
+  {
+    "id": "magma",
+    "name": "Magma",
+    "name_en": "Magma",
+    "texture": "assets/elements/magma.png",
+    "starter": false
+  },
+  {
+    "id": "gale",
+    "name": "Sztorm",
+    "name_en": "Gale",
+    "texture": "assets/elements/gale.png",
+    "starter": false
+  },
+  {
+    "id": "energy",
+    "name": "Energia",
+    "name_en": "Energy",
+    "texture": "assets/elements/energy.png",
+    "starter": false
+  },
+  {
+    "id": "flint",
+    "name": "Krzemień",
+    "name_en": "Flint",
+    "texture": "assets/elements/flint.png",
+    "starter": false
+  },
+  {
+    "id": "boiling_water",
+    "name": "Wrzątek",
+    "name_en": "Boiling Water",
+    "texture": "assets/elements/boiling_water.png",
+    "starter": false
+  },
+  {
+    "id": "heat",
+    "name": "Gorąc",
+    "name_en": "Heat",
+    "texture": "assets/elements/heat.png",
+    "starter": false
+  },
+  {
+    "id": "pond",
+    "name": "Staw",
+    "name_en": "Pond",
+    "texture": "assets/elements/pond.png",
+    "starter": false
+  },
+  {
+    "id": "water_garden",
+    "name": "Oczko Wodne",
+    "name_en": "Water Garden",
+    "texture": "assets/elements/water_garden.png",
+    "starter": false
+  },
+  {
+    "id": "rainwater",
+    "name": "Deszczówka",
+    "name_en": "Rainwater",
+    "texture": "assets/elements/rainwater.png",
+    "starter": false
+  },
+  {
+    "id": "pressure",
+    "name": "Ciśnienie",
+    "name_en": "Pressure",
+    "texture": "assets/elements/pressure.png",
+    "starter": false
+  },
+  {
+    "id": "sandstone",
+    "name": "Piaskowiec",
+    "name_en": "Sandstone",
+    "texture": "assets/elements/sandstone.png",
+    "starter": false
+  },
+  {
+    "id": "bedrock",
+    "name": "Skała Macierzysta",
+    "name_en": "Bedrock",
+    "texture": "assets/elements/bedrock.png",
+    "starter": false
+  },
+  {
+    "id": "peat",
+    "name": "Torf",
+    "name_en": "Peat",
+    "texture": "assets/elements/peat.png",
+    "starter": false
+  },
+  {
+    "id": "quartz",
+    "name": "Kwarc",
+    "name_en": "Quartz",
+    "texture": "assets/elements/quartz.png",
+    "starter": false
+  },
+  {
+    "id": "smog",
+    "name": "Smog",
+    "name_en": "Smog",
+    "texture": "assets/elements/smog.png",
+    "starter": false
+  },
+  {
+    "id": "hot_springs",
+    "name": "Gorące Źródła",
+    "name_en": "Hot Springs",
+    "texture": "assets/elements/hot_springs.png",
+    "starter": false
+  },
+  {
+    "id": "pot",
+    "name": "Doniczka",
+    "name_en": "Pot",
+    "texture": "assets/elements/pot.png",
+    "starter": false
+  },
+  {
+    "id": "stone_brick",
+    "name": "Kamienne Cegły",
+    "name_en": "Stone Brick",
+    "texture": "assets/elements/stone_brick.png",
+    "starter": false
+  },
+  {
+    "id": "mud_brick",
+    "name": "Błotne Cegły",
+    "name_en": "Mud Brick",
+    "texture": "assets/elements/mud_brick.png",
+    "starter": false
+  },
+  {
+    "id": "ash",
+    "name": "Popiół",
+    "name_en": "Ash",
+    "texture": "assets/elements/ash.png",
+    "starter": false
+  },
+  {
+    "id": "black_dye",
+    "name": "Czarny Barwnik",
+    "name_en": "Black Dye",
+    "texture": "assets/elements/black_dye.png",
+    "starter": false
+  },
+  {
+    "id": "black_soil",
+    "name": "Czarnoziem",
+    "name_en": "Black Soil",
+    "texture": "assets/elements/black_soil.png",
+    "starter": false
+  },
+  {
+    "id": "basalt",
+    "name": "Bazalt",
+    "name_en": "Basalt",
+    "texture": "assets/elements/basalt.png",
+    "starter": false
+  }
+]

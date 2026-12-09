@@ -1,0 +1,522 @@
+{
+  "water": {
+    "path": "assets/elements/water.png",
+    "sha256": "07dfe2163795c7382526259dfecfe2ac784b6f79130f6ed186b9b72faaf78ab6",
+    "source": "reference-sheet.png",
+    "process": "Built-in image_gen background extraction; transparent output; prompt in extraction-prompts.json",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "fire": {
+    "path": "assets/elements/fire.png",
+    "sha256": "d133f0d6f925649043858405f7906c0efc6f75869affa201fdcfe8aaa9a9e78a",
+    "source": "reference-sheet.png",
+    "process": "Built-in image_gen background extraction; transparent output; prompt in extraction-prompts.json",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "cloud": {
+    "path": "assets/elements/cloud.png",
+    "sha256": "c5a67cf9076d81888ce5395b8bd03c4654782c1891897d12e38388472e848c42",
+    "source": "Proponowane Grafiki/Cloud.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "hourglass": {
+    "path": "assets/elements/hourglass.png",
+    "sha256": "1e711d6627929d58479f84817da0f93005978f10497b02055cc1834de65b6ea4",
+    "source": "reference-sheet.png",
+    "process": "Built-in image_gen background extraction; transparent output; prompt in extraction-prompts.json",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "acid_rain": {
+    "path": "assets/elements/acid_rain.png",
+    "sha256": "f10e4548523b237a8c4fc303bb99d5e77cd5d0de66f13122bd744c2e211286e0",
+    "source": "Proponowane Grafiki/Acid Rain.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "aquarium": {
+    "path": "assets/elements/aquarium.png",
+    "sha256": "aba772c2932c47f60d570b22349b134db731bd5a90afd1a2ba7970de5888b86a",
+    "source": "Proponowane Grafiki/aquarium.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1312,
+      1199
+    ]
+  },
+  "ash": {
+    "path": "assets/elements/ash.png",
+    "sha256": "163c91832f622e0cf5363eebdac92c359a0cff21eedc7f304fe3a1bbe77ffae1",
+    "source": "Proponowane Grafiki/ash.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "basalt": {
+    "path": "assets/elements/basalt.png",
+    "sha256": "fa8cf8d443a0f8fca6707bdcfd7df236fd147bae2dfdcc261582858a4ca39d3b",
+    "source": "Proponowane Grafiki/basalt.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "bedrock": {
+    "path": "assets/elements/bedrock.png",
+    "sha256": "cd181c6b48c2bdb4bf687849e6fedc0965915a15b7bb940fd2836ed422358ff7",
+    "source": "Proponowane Grafiki/bedrock.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "black_dye": {
+    "path": "assets/elements/black_dye.png",
+    "sha256": "8547ff9234228c118f7eaa37c67380354043633e06ffd194daf81e7e4083ad59",
+    "source": "Proponowane Grafiki/Black Dye.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "black_soil": {
+    "path": "assets/elements/black_soil.png",
+    "sha256": "eaf1e5c82c3599c42c742f7bc4567880819f735b072309a52095e3e9f9b26114",
+    "source": "Proponowane Grafiki/black_soil.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "boiling_water": {
+    "path": "assets/elements/boiling_water.png",
+    "sha256": "51bb5936f120ff271ebb13752cc14d2e603e01d01de94c324733c5db2dcd6438",
+    "source": "Proponowane Grafiki/Boiling Water.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "brick": {
+    "path": "assets/elements/brick.png",
+    "sha256": "81905c7f0c23e266b0367d2c93116f3cd19f47162174bdd5dbb2d111672dd0ef",
+    "source": "Proponowane Grafiki/Brick.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "clay": {
+    "path": "assets/elements/clay.png",
+    "sha256": "1f02ae7c7584b256b1a3796e1fd01fbb3b8fbef046403e5dfe41a91fd78c1a8d",
+    "source": "Proponowane Grafiki/Clay.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "dirt": {
+    "path": "assets/elements/dirt.png",
+    "sha256": "283fccc2f7efae26afe6e374d9de54d08b7bcb8c331c1b0f7e3c1f4587905109",
+    "source": "Proponowane Grafiki/Dirt.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "dust": {
+    "path": "assets/elements/dust.png",
+    "sha256": "296e0e0306b42b00955a01e7741fd460b8cdfb46ddc534fdc0f9a1dddb2ffed1",
+    "source": "Proponowane Grafiki/dust.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      768,
+      1024
+    ]
+  },
+  "energy": {
+    "path": "assets/elements/energy.png",
+    "sha256": "cd7f5ee88aed168021df04715f2c994fee27df7282f69668d135da6793971327",
+    "source": "Proponowane Grafiki/Energy.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1287,
+      1222
+    ]
+  },
+  "flint": {
+    "path": "assets/elements/flint.png",
+    "sha256": "7ed66e705cc27447ea9a04d03056cbe9a74a97c5375e8cc0e3b44c953efb8238",
+    "source": "Proponowane Grafiki/Flint.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "gale": {
+    "path": "assets/elements/gale.png",
+    "sha256": "d395c6f74b673e802e5d25a7fec139d130069eedebe5492953da6af8b3772261",
+    "source": "Proponowane Grafiki/Gale.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "geyser": {
+    "path": "assets/elements/geyser.png",
+    "sha256": "052562e8edb40b4a9f36c827b53e3ec3b08b809175169e93d767a8caf3cc7c8b",
+    "source": "Proponowane Grafiki/Geyser.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "glass": {
+    "path": "assets/elements/glass.png",
+    "sha256": "754546132d02027e9a0f6f33d74c2283266794691eb18dcaf3682056886b1a0f",
+    "source": "Proponowane Grafiki/Glass.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "gravel": {
+    "path": "assets/elements/gravel.png",
+    "sha256": "6b6ee6bc730c34b69f7c651ae868efc9bde176198ba3f4faac27f7b4975dcf39",
+    "source": "Proponowane Grafiki/Gravel.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "heat": {
+    "path": "assets/elements/heat.png",
+    "sha256": "31c156dc81022a5c4404ad99241a408c61a3d2d1f834e6e495216246d10c676e",
+    "source": "Proponowane Grafiki/Heat.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "hot_springs": {
+    "path": "assets/elements/hot_springs.png",
+    "sha256": "1b393c63f39d2710b27814d9ff8f7058c352d652a680763083c52be1232c5997",
+    "source": "Proponowane Grafiki/Hot Spring.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "lava": {
+    "path": "assets/elements/lava.png",
+    "sha256": "0e149049746d147f8416e74dc81cf004d7e35fda4e7e73cf4377d9951a7ff926",
+    "source": "Proponowane Grafiki/Lava.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "magma": {
+    "path": "assets/elements/magma.png",
+    "sha256": "1d2b7aec3bda65364af26416b01b09a0789dd66ce7b621414a76e5d04c310c60",
+    "source": "Proponowane Grafiki/Magma.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "fog": {
+    "path": "assets/elements/fog.png",
+    "sha256": "22e81c29fdf9c8c9bb827ca09d479e5208f9bc018a708d65fa55ca4868b05935",
+    "source": "Proponowane Grafiki/Mist.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "mud_brick": {
+    "path": "assets/elements/mud_brick.png",
+    "sha256": "238868ed2979d262fc5a3f2d931b6d4cb97bbde393f576c56f1c7d8a88952b46",
+    "source": "Proponowane Grafiki/Mud Brick.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "mud": {
+    "path": "assets/elements/mud.png",
+    "sha256": "ba0f4843104ec00c8ab4274741e16304130a275beb041b8c9df9ce8677d29b7a",
+    "source": "Proponowane Grafiki/Mud.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "obsidian": {
+    "path": "assets/elements/obsidian.png",
+    "sha256": "27651a1e49f31a616ad442068f1097c5a7ece6033f4af98ae38a968dbfee9348",
+    "source": "Proponowane Grafiki/Obsidian.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "peat": {
+    "path": "assets/elements/peat.png",
+    "sha256": "81bd62609a005b98046c906cda6f1abd20d60f122315aa5d60105193829b2b32",
+    "source": "Proponowane Grafiki/Peat.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "pond": {
+    "path": "assets/elements/pond.png",
+    "sha256": "e82951e6522207bbfdb141fc6af1e66be4f1eac6f5f90f72c64e56f14ce1253f",
+    "source": "Proponowane Grafiki/Pond.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "pot": {
+    "path": "assets/elements/pot.png",
+    "sha256": "a43802094385c7f390c72b90fa073788a399360c145f619c3a1a90a6b6fb571f",
+    "source": "Proponowane Grafiki/Pot.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "pressure": {
+    "path": "assets/elements/pressure.png",
+    "sha256": "301c5a6e1bfd6c5070816000122dee7f59be25ea8b604d4386d4431b48519807",
+    "source": "Proponowane Grafiki/Pressure.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "puddle": {
+    "path": "assets/elements/puddle.png",
+    "sha256": "45798369abedaededad04690a0e28f97100236f9d2e2a7a63d25c8fab983ae3b",
+    "source": "Proponowane Grafiki/Puddle.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "quartz": {
+    "path": "assets/elements/quartz.png",
+    "sha256": "f605ff504d2f8d4ab137dae27eb8c30b9e31e5e9d4d18176782eb3d71b6220fc",
+    "source": "Proponowane Grafiki/Quartz.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "rain": {
+    "path": "assets/elements/rain.png",
+    "sha256": "a05d5a9219c6e5180bb2c14000113f176475daa01d8accc03b352a3ec875dd6c",
+    "source": "Proponowane Grafiki/Rain.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "rock": {
+    "path": "assets/elements/rock.png",
+    "sha256": "0c4c12ac5d81c8ed777292486a6f4ad271536fb35b01c379556a79d12a0e3ebb",
+    "source": "Proponowane Grafiki/Rock.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "sand": {
+    "path": "assets/elements/sand.png",
+    "sha256": "a44b765a91014a2b3bee28ce161173e02355c503f6504b6b323d854a0d9a9313",
+    "source": "Proponowane Grafiki/Sand.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "sandstone": {
+    "path": "assets/elements/sandstone.png",
+    "sha256": "60eaa04d4e9848d0fc8431b6adc6ce089d42d46bdf630a29106746465921fcc0",
+    "source": "Proponowane Grafiki/Sandstone.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "sandstorm": {
+    "path": "assets/elements/sandstorm.png",
+    "sha256": "2dbbcb246c4ad24434b18cb49985768ec34970c15c269369d54742bde43e7ed8",
+    "source": "Proponowane Grafiki/sandstorm.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "smog": {
+    "path": "assets/elements/smog.png",
+    "sha256": "f39bc62b35191052451f1b0d4e0082e503e657254a8373eeca9a05646d07865e",
+    "source": "Proponowane Grafiki/Smog.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "smoke": {
+    "path": "assets/elements/smoke.png",
+    "sha256": "601c8f89bcb8623c433febccdf26750b494362a8a9634cee806854bf1c6f6596",
+    "source": "Proponowane Grafiki/Smoke.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "spark": {
+    "path": "assets/elements/spark.png",
+    "sha256": "a23e045577e7aaa5fa13354c0ac12a8f25951a78401c8c1ebf78273abdb79836",
+    "source": "Proponowane Grafiki/Spark.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "steam": {
+    "path": "assets/elements/steam.png",
+    "sha256": "c46c72b12f5518dd92c8b8af025e56fb693d0daab44eda11ae1d3604173f39f6",
+    "source": "Proponowane Grafiki/Steam.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "stone_brick": {
+    "path": "assets/elements/stone_brick.png",
+    "sha256": "d642e4cf5cf3db5d88f0ba9a9d33759a30ff588ef473c1dedb992f6a885c240d",
+    "source": "Proponowane Grafiki/Stone Brick.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "stone": {
+    "path": "assets/elements/stone.png",
+    "sha256": "3ad80053cb05f8076e3e6ec174c7280e5cd6700ec1fa68e0d5f245d2d35a8291",
+    "source": "Proponowane Grafiki/Stone.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "storm": {
+    "path": "assets/elements/storm.png",
+    "sha256": "58124d042befe2a048ed0cecbcb60e2490a67ea53ff4bb7b4c422fb9989dfc37",
+    "source": "Proponowane Grafiki/Storm.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "terrarium": {
+    "path": "assets/elements/terrarium.png",
+    "sha256": "82d808c2c5c1d571a3cdae7e18a5b2cdfebc2e972f89eefb4cbe390f5eb8567a",
+    "source": "Proponowane Grafiki/Terrarium.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "tornado": {
+    "path": "assets/elements/tornado.png",
+    "sha256": "3254509cc5182f1d9621cd4c244c8dfb070f34f18b9169fa1ecf04fd6ca44763",
+    "source": "Proponowane Grafiki/Tornado.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "water_garden": {
+    "path": "assets/elements/water_garden.png",
+    "sha256": "58665fd73db180ead053119dc58c54c04c1b85ce476d794406ad45c6a65e29e8",
+    "source": "Proponowane Grafiki/water_garden.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1535,
+      1024
+    ]
+  },
+  "wind": {
+    "path": "assets/elements/wind.png",
+    "sha256": "e5ef9e4b54fccd3a2bdea7f61eb27c0dcb498063fee25ebdc4e37ec9e479fff5",
+    "source": "Proponowane Grafiki/Wind.png",
+    "process": "User-provided replacement, copied unchanged with transparency preserved",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  }
+}

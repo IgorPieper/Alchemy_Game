@@ -1,0 +1,30 @@
+[
+  {
+    "id": "nether_portal",
+    "name": "Portal do Netheru",
+    "name_en": "Nether Portal",
+    "pairs": [
+      [
+        "obsidian",
+        "obsidian"
+      ],
+      [
+        "obsidian",
+        "fire"
+      ]
+    ],
+    "icon": "obsidian"
+  },
+  {
+    "id": "melt_snowman",
+    "name": "Stop bałwana",
+    "name_en": "Melt the Snowman",
+    "pairs": [
+      [
+        "custom_snowman",
+        "category:custom_hot"
+      ]
+    ],
+    "icon": "custom_snowman"
+  }
+]

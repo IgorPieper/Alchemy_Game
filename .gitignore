@@ -1,0 +1,17 @@
+.godot/
+.tools/
+builds/
+android/build/
+*.keystore
+*.jks
+export_credentials.cfg
+*.tmp
+
+*.lnk
+
+Wersje/
+
+Wydania lokalne/
+
+assets/render_cache/
+release-assets/

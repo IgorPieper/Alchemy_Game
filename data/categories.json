@@ -1,0 +1,9 @@
+[
+  {
+    "id": "water",
+    "name": "Woda",
+    "name_en": "Water",
+    "icon": "water",
+    "members": ["water", "puddle", "pond", "water_garden", "rainwater", "rain", "boiling_water", "hot_springs", "geyser"]
+  }
+]
