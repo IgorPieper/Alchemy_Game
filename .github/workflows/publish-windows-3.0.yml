@@ -22,12 +22,12 @@ jobs:
           python-version: '3.11'
       - name: Prepare portable Godot tools
         run: python tools/setup.py --windows-only
+      - name: Export Windows 3.0 and import project resources
+        shell: pwsh
+        run: ./tools/Build.ps1 -Target Windows
       - name: Test gameplay, content and interface
         shell: pwsh
         run: ./tools/Test.ps1
-      - name: Export Windows 3.0
-        shell: pwsh
-        run: ./tools/Build.ps1 -Target Windows
       - name: Package and verify release archive
         run: python .github/scripts/package-windows.py
       - name: Test the detached packaged application
