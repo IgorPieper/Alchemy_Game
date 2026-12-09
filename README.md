@@ -1,3 +1,25 @@
-This project originated from an idea that took root in my childhood. Back then, I thought it would be fantastic to create such a game, and now, equipped with the necessary skills, I am bringing it to life. This endeavor is purely for pleasure and serves as a testament to my abilities.
+# Alchemy 1.0 — Scratch
 
-An Alchemy-type game is one where you combine two elements to create something new. Starting with just the four basic elements, your goal is to craft as many items as possible. To this foundation, I am adding a plethora of my own ideas, blending everything together within a Python environment.
+Autor: Igor Pieper. Pierwsza generacja gry, przygotowana jako oficjalne wydanie historyczne.
+
+## Uruchamianie
+
+Rozpakuj ZIP i otwórz **Alchemy-1.0.html** w aktualnej przeglądarce. Gra działa offline i nie wymaga instalowania Scratcha.
+
+Plik **Alchemy-1.0.sb3** to edytowalny projekt — można go otworzyć w Scratch 3 lub TurboWarp.
+
+## Sterowanie
+
+- Przeciągaj elementy na siebie, aby je połączyć.
+- Przycisk nieskończoności przywraca cztery żywioły startowe.
+- Zielona flaga uruchamia grę od początku. Czerwony przycisk ją zatrzymuje.
+
+Wydanie zawiera 14 elementów i 10 par połączeń. Zachowano oryginalną oprawę i zasady tej wersji.
+
+## Poprawki do wydania
+
+- Reset stanu wszystkich elementów po ponownym uruchomieniu.
+- Ogień + glina daje cegłę w obu kolejnościach.
+- Bezstratna kompresja PNG oraz archiwum projektu.
+
+Odtwarzacz HTML: TurboWarp Packager 3.14.0, https://github.com/TurboWarp/packager. Powiązane informacje licencyjne zawarto także w pliku HTML. Licencja gry: LICENSE.txt.

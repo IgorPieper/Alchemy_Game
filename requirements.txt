@@ -1,3 +1,0 @@
-pip install arcade
-arcade~=2.6.17
-pyglet~=2.0.dev23
