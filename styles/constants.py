@@ -1,14 +1,18 @@
 import arcade
+import os
+from utils.paths import USER_DATA
 from styles.preferences import *
 
 SCREEN_TITLE = "Alchemy"
 
 SCREEN_WIDTH, SCREEN_HEIGHT = arcade.get_display_size()
+if not fullscreen:
+    SCREEN_WIDTH, SCREEN_HEIGHT = min(1280, SCREEN_WIDTH), min(800, SCREEN_HEIGHT - 80)
 SCREEN_MIDDLE_WIDTH = SCREEN_WIDTH // 2
 SCREEN_MIDDLE_HEIGHT = SCREEN_HEIGHT // 2
 
 BUTTON_IMAGE_PATH = "art/functional/"
-LOG = "data/log.txt"
+LOG = USER_DATA / "log.txt"
 
 SETTING_BUTTON_X = 40
 SETTING_BUTTON_Y = 40

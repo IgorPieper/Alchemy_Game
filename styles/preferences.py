@@ -2,11 +2,10 @@
 language = "pl"
 
 # [True, False]
-fullscreen = True
+fullscreen = False
 
-# [bg1, bg2, bg3, bg4, blue, green, brown, red, pink, purple, yellow, white, dark_blue, beige, copper, silver, gold,
-# bamboo, map, plants, water, fire, dirt, wind, spark, leafs, sea]
+# Background bundled with this release: bg2
 background_image_name = "bg2"
 
 # [True, False]
-debugging_mode = True
+debugging_mode = False

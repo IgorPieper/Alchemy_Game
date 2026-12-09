@@ -1,0 +1,61 @@
+name: Publish Alchemy 1.0 and 2.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: [.github/workflows/publish-legacy.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: releases/1.0
+          path: scratch
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate source data
+        shell: python
+        run: |
+          import json, pathlib
+          recipes = json.loads(pathlib.Path('data/combinations.json').read_text())
+          assert len(recipes) == 72
+          for recipe in recipes:
+              result = recipe['result'] if isinstance(recipe['result'], list) else [recipe['result']]
+              for name in [recipe['element1'], recipe['element2']] + result:
+                  assert pathlib.Path('art/elements', name + '.png').is_file(), name
+          assert 'debugging_mode = False' in pathlib.Path('styles/preferences.py').read_text()
+          assert not pathlib.Path('project.godot').exists()
+      - name: Build Python Windows application
+        shell: pwsh
+        run: ./build-release.ps1
+      - name: Build offline Scratch player
+        shell: pwsh
+        run: |
+          npm install --prefix .ci-tools --no-audit --no-fund @turbowarp/packager@3.14.0
+          if ($LASTEXITCODE -ne 0) { throw 'Packager installation failed' }
+          node .github/scripts/package-scratch.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Scratch packaging failed' }
+      - name: Create and validate separate archives
+        run: python .github/scripts/package-releases.py
+      - name: Publish stable releases
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0 release-assets/Alchemy-1.0-Scratch.zip release-assets/Alchemy-1.0-Scratch.zip.sha256 --target releases/1.0 --title 'Alchemy 1.0 — Scratch' --notes-file .github/release-notes-1.0.md --draft
+          if ($LASTEXITCODE -ne 0) { throw 'Scratch release creation failed' }
+          gh release create v2.0 release-assets/Alchemy-2.0-Windows-Python.zip release-assets/Alchemy-2.0-Windows-Python.zip.sha256 --target $env:GITHUB_SHA --title 'Alchemy 2.0 — Python' --notes-file .github/release-notes-2.0.md --draft
+          if ($LASTEXITCODE -ne 0) { throw 'Python release creation failed' }
+          gh release edit v1.0 --draft=false --latest=false
+          if ($LASTEXITCODE -ne 0) { throw 'Scratch publication failed' }
+          gh release edit v2.0 --draft=false --latest
+          if ($LASTEXITCODE -ne 0) { throw 'Python publication failed' }

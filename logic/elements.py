@@ -4,9 +4,11 @@ import json
 
 from styles.main_styles import *
 from utils.asset_manager import AssetManager
+from utils.paths import resource_path
+from functools import lru_cache
 
 
-ELEMENTS_PATH = "art/elements/"
+ELEMENTS_PATH = resource_path("art/elements")
 
 
 class Element(arcade.Sprite):
@@ -48,8 +50,9 @@ class Element(arcade.Sprite):
     # TRANSLATION
     # --------------------
     @staticmethod
+    @lru_cache(maxsize=256)
     def translation(name):
-        file_name = f"language/{language}.json"
+        file_name = resource_path(f"language/{language}.json")
         try:
             with open(file_name, 'r', encoding='utf-8') as file:
                 data = json.load(file)
@@ -70,7 +73,11 @@ class Element(arcade.Sprite):
             self.center_x,
             self.center_y - 75,
             arcade.color.WHITE,
-            20,
+            14,
+            width=140,
+            align="center",
+            multiline=True,
+            anchor_y="top",
             anchor_x="center"
         )
 
