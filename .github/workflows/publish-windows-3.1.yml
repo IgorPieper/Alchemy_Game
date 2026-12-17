@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [releases/3.1]
-    paths: [.github/workflows/publish-windows-3.1.yml]
+    paths: [src/**, data/**, assets/**, scenes/**, tests/**, tools/**, project.godot, export_presets.cfg, .github/**]
 permissions:
   contents: write
 concurrency:

@@ -11,8 +11,12 @@ func check(condition: bool, message: String) -> void:
 func _init() -> void:
 	var current = State.new()
 	current.load_custom_content()
-	check(not current.catalog.has("rainwater"), "The shared game must retain the developer's rainwater deletion")
-	check(current.results("rain", "water").is_empty() and current.results("terrarium", "water").is_empty(), "Both deleted recipes must stay removed for everyone")
+	var authored = JSON.parse_string(FileAccess.get_file_as_string("res://data/development_content.json"))
+	for id in authored.get("removed_items", []):
+		check(not current.catalog.has(id), "An authored item deletion must apply on a fresh install: " + id)
+	for key in authored.get("removed_pairs", []):
+		var pair = key.split("|")
+		check(current.results(pair[0], pair[1]).is_empty() and current.results(pair[1], pair[0]).is_empty(), "A currently deleted pair must stay removed in both orders: " + key)
 	var directory = "user://shared-test-" + str(Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(directory)
 	var shared = directory + "/shared.json"
