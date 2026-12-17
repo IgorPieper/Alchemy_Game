@@ -7,8 +7,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "release-assets"
 ASSETS.mkdir(exist_ok=True)
-archive = ASSETS / "IKE-Ultimate-Alchemy-3.0-Windows.zip"
-readme = """IKE Ultimate Alchemy 3.0 - Basic Update
+archive = ASSETS / "IKE-Ultimate-Alchemy-3.1-Windows.zip"
+readme = """IKE Ultimate Alchemy 3.1
 
 Windows 10/11 (64-bit)
 
@@ -25,7 +25,7 @@ in Settings. Many more updates are coming.
 
 Author: Igor Pieper
 https://igorpieper.github.io
-https://github.com/IgorPieper/Alchemy_Game/releases/tag/v3.0
+https://github.com/IgorPieper/Alchemy_Game/releases/tag/v3.1
 """
 files = {
     "IKE Ultimate Alchemy.exe": ROOT / "builds/windows/Alchemy.exe",

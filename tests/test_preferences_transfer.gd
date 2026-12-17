@@ -103,7 +103,7 @@ func run() -> void:
 	game.submit_code()
 	check(game.tools_tiles.visible and game.tools_tiles.get_child_count() == 1, "Access code must reveal one Developer panel tile")
 	game.tools_tiles.find_child("DeveloperPanelButton", true, false).pressed.emit()
-	check(game.current_screen == "developer" and game.developer_page.visible and game.developer_tiles.get_child_count() == 4, "Developer tools must live on their own full-screen page")
+	check(game.current_screen == "developer" and game.developer_page.visible and game.developer_tiles.get_children().filter(func(node): return node is Button).size() == 6, "Developer tools must live on their own full-screen page")
 	game.go_back()
 	check(game.current_screen == "settings", "Back from Developer panel must return to Settings")
 	var before_import = player.unlocked.duplicate()

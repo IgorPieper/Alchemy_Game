@@ -4,19 +4,23 @@ extends RefCounted
 static var prepared: Dictionary = {}
 static var prepared_loaded := false
 
-static func load_prepared(path: String, physical_path := "") -> Texture2D:
+static func prepared_resource(path: String, physical_path := "") -> String:
 	if not prepared_loaded:
 		prepared_loaded = true
 		if FileAccess.file_exists("res://data/prepared_art.json"):
 			prepared = JSON.parse_string(FileAccess.get_file_as_string("res://data/prepared_art.json"))
 	if not prepared.has(path):
-		return null
+		return ""
 	var entry = prepared[path]
 	var check_path = physical_path if not physical_path.is_empty() else path
 	if OS.has_feature("editor") or (not check_path.begins_with("res://") and check_path.is_absolute_path()):
 		if FileAccess.file_exists(check_path) and FileAccess.get_modified_time(check_path) != int(entry.modified):
-			return null
-	return load(entry.resource) if ResourceLoader.exists(entry.resource) else null
+			return ""
+	return entry.resource if ResourceLoader.exists(entry.resource) else ""
+
+static func load_prepared(path: String, physical_path := "") -> Texture2D:
+	var resource = prepared_resource(path, physical_path)
+	return load(resource) if not resource.is_empty() else null
 
 const PROBE_SIZE = 128
 const VISIBLE_ALPHA = 0.08

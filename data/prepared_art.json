@@ -476,6 +476,33 @@
     "resource": "res://assets/render_cache/wind-4936cc36.res",
     "sha256": "e5ef9e4b54fccd3a2bdea7f61eb27c0dcb498063fee25ebdc4e37ec9e479fff5"
   },
+  "res://data/custom_icons/aquarium_edit_3131435120.png": {
+    "modified": 1797199087,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/aquarium_edit_3131435120-44737815.res",
+    "sha256": "78f23bcab2a93d56c10d4745abcc9bb5d2c4636a23a26284b9a5f12f109256f1"
+  },
+  "res://data/custom_icons/black_dye_edit_465505814.png": {
+    "modified": 1797104690,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/black_dye_edit_465505814-433f727a.res",
+    "sha256": "33ea3f0a0c66d08a983c0471c7cd48a93c44a571f021d565d14b16c0a877672b"
+  },
+  "res://data/custom_icons/custom_amethyst.png": {
+    "modified": 1797203826,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_amethyst-8391d0cd.res",
+    "sha256": "a87ed45377022c4d5bf46a8970c207e7b21b2e2ff70f507f45dde302b822c506"
+  },
   "res://data/custom_icons/custom_amphora.png": {
     "modified": 1796781580,
     "original_size": [
@@ -494,6 +521,15 @@
     "resource": "res://assets/render_cache/custom_archipelago-e6739f62.res",
     "sha256": "f7b7f5372e859d0bb96b94c30f9d2d043c04e4a477431f6e448649ac19d24b41"
   },
+  "res://data/custom_icons/custom_asteroid.png": {
+    "modified": 1797085745,
+    "original_size": [
+      1774.0,
+      887.0
+    ],
+    "resource": "res://assets/render_cache/custom_asteroid-8209e1af.res",
+    "sha256": "00b7873cee75f5ff169b06ce047d4825f8c9adfca639f974ba9e23b187f9b3ec"
+  },
   "res://data/custom_icons/custom_avalanche.png": {
     "modified": 1796818248,
     "original_size": [
@@ -503,6 +539,15 @@
     "resource": "res://assets/render_cache/custom_avalanche-1438c15b.res",
     "sha256": "2a363802d8a44f21e4d56b0560d954e023e05d01d6ed113c7002c736151e4962"
   },
+  "res://data/custom_icons/custom_badlands.png": {
+    "modified": 1796836619,
+    "original_size": [
+      1774.0,
+      887.0
+    ],
+    "resource": "res://assets/render_cache/custom_badlands-a08c1345.res",
+    "sha256": "8de28d59ee261f786c06eb8d4170c1ae2a683ec57b05c456f2533b28280776c1"
+  },
   "res://data/custom_icons/custom_beach.png": {
     "modified": 1796817822,
     "original_size": [
@@ -511,6 +556,15 @@
     ],
     "resource": "res://assets/render_cache/custom_beach-60c9f26e.res",
     "sha256": "8ce3b57d579fda3f128bc34beb28079a0f735b9bfb2c6645520762ae765ead83"
+  },
+  "res://data/custom_icons/custom_black_hole.png": {
+    "modified": 1797102200,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_black_hole-d57cca4f.res",
+    "sha256": "191f27c57fd135e85ca2ca1b642dfb5c8f109b252fb0dbc9cbff897da9b20e0e"
   },
   "res://data/custom_icons/custom_blizzard.png": {
     "modified": 1796780542,
@@ -539,6 +593,24 @@
     "resource": "res://assets/render_cache/custom_boulder-647924d6.res",
     "sha256": "2359ca5632741307a4083ec49d3e3f9c3c3b687499fa23e7dbe63e3a7882643e"
   },
+  "res://data/custom_icons/custom_cave.png": {
+    "modified": 1797218359,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_cave-f2a13680.res",
+    "sha256": "a78559ae94fcbd394b6d56cbf039bba0c751b686aa972a20860b31da55fbd339"
+  },
+  "res://data/custom_icons/custom_coal.png": {
+    "modified": 1797456554,
+    "original_size": [
+      1254,
+      1254
+    ],
+    "resource": "res://assets/render_cache/custom_coal-25b50e4b.res",
+    "sha256": "907399dada89f402d669ca66b267fcc45f4a0c6510d311f0f89160d05dcdeb2e"
+  },
   "res://data/custom_icons/custom_cold.png": {
     "modified": 1796781043,
     "original_size": [
@@ -548,6 +620,60 @@
     "resource": "res://assets/render_cache/custom_cold-b5b03898.res",
     "sha256": "a17eee4e50884dbd384311a08dc1c28e17a7f9a04a575a90b2068adb98599c42"
   },
+  "res://data/custom_icons/custom_continent.png": {
+    "modified": 1796835254,
+    "original_size": [
+      1219.0,
+      1290.0
+    ],
+    "resource": "res://assets/render_cache/custom_continent-64c1ca2f.res",
+    "sha256": "ea48d8a37b19bfaf65128e9dab7ecb604df5499014e249221005b9e9b86fded6"
+  },
+  "res://data/custom_icons/custom_copper.png": {
+    "modified": 1797274191,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_copper-35789bb1.res",
+    "sha256": "9b50717461c01d893936e8d66786c9b99ad8f64d521b08672b8b732457da2612"
+  },
+  "res://data/custom_icons/custom_cosmic_dust.png": {
+    "modified": 1797085851,
+    "original_size": [
+      1501.0,
+      1048.0
+    ],
+    "resource": "res://assets/render_cache/custom_cosmic_dust-f9c1d40c.res",
+    "sha256": "4a8ba1ed9a872b81a831105e8ad61d3a20ebdc73400e40fa3348b8038201d860"
+  },
+  "res://data/custom_icons/custom_crater.png": {
+    "modified": 1797101549,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_crater-ec84fd2e.res",
+    "sha256": "8aa177839f14414b4b99e942d31c2d9549cf33df59474527519e85c8ce6d3652"
+  },
+  "res://data/custom_icons/custom_crystal.png": {
+    "modified": 1797199842,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_crystal-97649185.res",
+    "sha256": "36999b2e990b1a3bd557631d6fa348ff620932c7cf7e4b5683989fa7a55c7f99"
+  },
+  "res://data/custom_icons/custom_day.png": {
+    "modified": 1797199734,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_day-43e66c56.res",
+    "sha256": "2f9516aa34b908ebb3bd5acee67e88e04a766cc99100a46571ac3e7114543faa"
+  },
   "res://data/custom_icons/custom_desert.png": {
     "modified": 1796737844,
     "original_size": [
@@ -556,6 +682,15 @@
     ],
     "resource": "res://assets/render_cache/custom_desert-5420bf5d.res",
     "sha256": "79cdd4e2b4715b5a32316aff23c72c3bc7166ef2c681a4b340db5bee409cbe31"
+  },
+  "res://data/custom_icons/custom_diamond.png": {
+    "modified": 1797456604,
+    "original_size": [
+      1254,
+      1254
+    ],
+    "resource": "res://assets/render_cache/custom_diamond-cc78ffbe.res",
+    "sha256": "960b61d11f5961dccbbec697498fd57220e799ef8f0900e93f87e41c13bd9807"
   },
   "res://data/custom_icons/custom_dunes.png": {
     "modified": 1796735311,
@@ -575,6 +710,15 @@
     "resource": "res://assets/render_cache/custom_explosion-c1b53986.res",
     "sha256": "a266c0622b40e96b8c749d83248122c2f6190dc93ae6c4d2c83c7ad086619c61"
   },
+  "res://data/custom_icons/custom_fireplace.png": {
+    "modified": 1797200593,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_fireplace-aae3e2f9.res",
+    "sha256": "2a1e8b364dcd1328236dadb2d906eeddeb366312055bbba85a8649432585856b"
+  },
   "res://data/custom_icons/custom_floe.png": {
     "modified": 1796816258,
     "original_size": [
@@ -584,6 +728,24 @@
     "resource": "res://assets/render_cache/custom_floe-0d1a2b67.res",
     "sha256": "feeb0ef8760812227f94aca7ca664f70403fb628a6007a1addc9e163d58572b6"
   },
+  "res://data/custom_icons/custom_furnace.png": {
+    "modified": 1797200485,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_furnace-ba4f8b5c.res",
+    "sha256": "b07803be7abba1b957d680a058ac214644d5f8ee5a31770c003a685ff4d7f531"
+  },
+  "res://data/custom_icons/custom_geode.png": {
+    "modified": 1797203782,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_geode-cf826410.res",
+    "sha256": "4b6c17d4e4bde688c0fb18c1e193ad3fccef91ae1da891bdf8485f2233e588f8"
+  },
   "res://data/custom_icons/custom_glacier.png": {
     "modified": 1796816696,
     "original_size": [
@@ -592,6 +754,33 @@
     ],
     "resource": "res://assets/render_cache/custom_glacier-cb0587b0.res",
     "sha256": "14d5f79ada3b85e2b567e7d412d28aa04f2b9e7db9e6e26b98f7e0817ba29055"
+  },
+  "res://data/custom_icons/custom_gold.png": {
+    "modified": 1797274156,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_gold-33c5b3f6.res",
+    "sha256": "ecbfb87ebafce2110f54816c927d4eb4edae7422cdc85ffbc80b48e4ee34678e"
+  },
+  "res://data/custom_icons/custom_granite.png": {
+    "modified": 1797281657,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_granite-26893bef.res",
+    "sha256": "3ca03571aab41ba5acfc6b603842e6917daf00b6c16232f001a465f2bca8520a"
+  },
+  "res://data/custom_icons/custom_greenhouse.png": {
+    "modified": 1797196353,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_greenhouse-85ec0635.res",
+    "sha256": "2b2e53eea71b3b38f2df2d4b519960a6f911b1dc6b42f37aec577e09512bdc0e"
   },
   "res://data/custom_icons/custom_hail.png": {
     "modified": 1796815877,
@@ -638,6 +827,15 @@
     "resource": "res://assets/render_cache/custom_igloo-0adaae1b.res",
     "sha256": "661cb09c3d8ffe7b14920a1e08d9b63f833deabad9ceea8f8e2212a0c4923b71"
   },
+  "res://data/custom_icons/custom_iron.png": {
+    "modified": 1797273383,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_iron-5c0fb433.res",
+    "sha256": "55bb2556e71379b6ea9f0ac0b0b77e24e12a326697294643d6e3b46684f78f70"
+  },
   "res://data/custom_icons/custom_island.png": {
     "modified": 1796780370,
     "original_size": [
@@ -656,6 +854,15 @@
     "resource": "res://assets/render_cache/custom_jar-fdab5d45.res",
     "sha256": "74d1091865f5f2bc88f59a1edb464bdf5b02313ffd593381b298cd0042e75036"
   },
+  "res://data/custom_icons/custom_jupiter.png": {
+    "modified": 1797197964,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_jupiter-bdf454c9.res",
+    "sha256": "6cb94fac26382856b933e661c9570f97b745b23ecc903a6d4fd69599f75c79c8"
+  },
   "res://data/custom_icons/custom_lake.png": {
     "modified": 1796753543,
     "original_size": [
@@ -665,6 +872,42 @@
     "resource": "res://assets/render_cache/custom_lake-42ceed99.res",
     "sha256": "2cba1ffb8749dafd0ffe2e6adc8a4b468ba939685d1815a4ded4c4b945e671e2"
   },
+  "res://data/custom_icons/custom_lens.png": {
+    "modified": 1797101964,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_lens-fcecf0be.res",
+    "sha256": "23aab049481afacc2be18fdd162888f56136620f993b21f08ebb95944a860b73"
+  },
+  "res://data/custom_icons/custom_light.png": {
+    "modified": 1797100887,
+    "original_size": [
+      1024.0,
+      1536.0
+    ],
+    "resource": "res://assets/render_cache/custom_light-15109038.res",
+    "sha256": "2ed1b4b66d5a5f17d95bb0a576a43c2584558707338079371fbff3cb2921e867"
+  },
+  "res://data/custom_icons/custom_magnifying_glass.png": {
+    "modified": 1797105682,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_magnifying_glass-80e590b7.res",
+    "sha256": "ced4ac7947634b0dba1be8b5a2d31b573d472b531d7fface1053fe9f4640cd7f"
+  },
+  "res://data/custom_icons/custom_mars.png": {
+    "modified": 1797287252,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_mars-b8189083.res",
+    "sha256": "988099b5d88daba0a8247ba1ece834e4e54f826e5dff1917e4987f6d3f17a807"
+  },
   "res://data/custom_icons/custom_meadow.png": {
     "modified": 1796749518,
     "original_size": [
@@ -673,6 +916,42 @@
     ],
     "resource": "res://assets/render_cache/custom_meadow-fbf2e04e.res",
     "sha256": "c203ee1e532f27ae9d50a14ef9b457eed2987728bd9aa06fe789738b57a79c0d"
+  },
+  "res://data/custom_icons/custom_mercury.png": {
+    "modified": 1797274776,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_mercury-58f9db0c.res",
+    "sha256": "6cbd1eaee310e2d6b9eb801b427cba356f43c1d743450ee608ce1e7f6dba79a9"
+  },
+  "res://data/custom_icons/custom_mercury_2.png": {
+    "modified": 1797274843,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_mercury_2-a58eb432.res",
+    "sha256": "5b8dc5117bc84e1741a09849b8f24b36ce0f56113683637742a93373365cdfd9"
+  },
+  "res://data/custom_icons/custom_meteor.png": {
+    "modified": 1797100746,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_meteor-501e9d5d.res",
+    "sha256": "3d6530d0196a6e122e2e70c38903671e3863caf888b0800b0d95d05dfc0e8f93"
+  },
+  "res://data/custom_icons/custom_moon.png": {
+    "modified": 1797100659,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_moon-8fb902c5.res",
+    "sha256": "908e540f4e98ae721e3904d71cb1376516a0c9a48fd8e2f038853f6e034ad88c"
   },
   "res://data/custom_icons/custom_mountain.png": {
     "modified": 1796750160,
@@ -701,6 +980,42 @@
     "resource": "res://assets/render_cache/custom_mudslide-44e3ba30.res",
     "sha256": "b0ebd0802e0173f2ed69b0dc784344be06cef76e7b6915d4cd8722730a966d6a"
   },
+  "res://data/custom_icons/custom_neptune.png": {
+    "modified": 1797108869,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_neptune-c5d49d2c.res",
+    "sha256": "edd22da7a36c4e79eefabae33c137888dd613561360e72f4d5545cd6fbb2d61b"
+  },
+  "res://data/custom_icons/custom_niebo.png": {
+    "modified": 1797085144,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_niebo-326af7c0.res",
+    "sha256": "585a7fcb6f09b5613bbdd711519236467e636b8c19184f471386c37c7f3f78fb"
+  },
+  "res://data/custom_icons/custom_niebo_edit_3992878634.png": {
+    "modified": 1797199948,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_niebo_edit_3992878634-8530ee7b.res",
+    "sha256": "7d88daf2444755a410360f4539713ddd0696882a3875bede69e7eec62025a47a"
+  },
+  "res://data/custom_icons/custom_night.png": {
+    "modified": 1797199768,
+    "original_size": [
+      960.0,
+      720.0
+    ],
+    "resource": "res://assets/render_cache/custom_night-b4dd6cb1.res",
+    "sha256": "93d26320e812f59ea7db65df99ee9dd7a2569afc039c0d31f3f8de53ca1e0bd6"
+  },
   "res://data/custom_icons/custom_oasis.png": {
     "modified": 1796817410,
     "original_size": [
@@ -718,6 +1033,42 @@
     ],
     "resource": "res://assets/render_cache/custom_ocean-5ed80980.res",
     "sha256": "3ac589d6fce3f1e92712e655bb12837744b2d2daec5594f8ddb01414fabf6f5b"
+  },
+  "res://data/custom_icons/custom_ore.png": {
+    "modified": 1797273257,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_ore-f10574d6.res",
+    "sha256": "15fdf0f848564a3ca060be0010d86be8a96210a3332ef81e67b84fc943d8dd67"
+  },
+  "res://data/custom_icons/custom_planet.png": {
+    "modified": 1797107641,
+    "original_size": [
+      1312.0,
+      1199.0
+    ],
+    "resource": "res://assets/render_cache/custom_planet-79a8b5ca.res",
+    "sha256": "0340309bd4b0162564b1eb2fdf6a4f4f5fc86e16ce411620217210198f2b8b04"
+  },
+  "res://data/custom_icons/custom_planet_earth.png": {
+    "modified": 1796835504,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_planet_earth-770dec0a.res",
+    "sha256": "5a184218e07a6982570db0616c80d15608acfbc74dee5abcc2278213125e5afb"
+  },
+  "res://data/custom_icons/custom_prism.png": {
+    "modified": 1797100577,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_prism-52ab628c.res",
+    "sha256": "3aadac5b8cc0fa1c778e88b9a639cd9a332adef27319b2559ec43d50f24bd2a7"
   },
   "res://data/custom_icons/custom_pumice.png": {
     "modified": 1796780875,
@@ -746,6 +1097,42 @@
     "resource": "res://assets/render_cache/custom_quicksand-da343378.res",
     "sha256": "de9fdc1978ac26f078e43f0eed4aa15342e3c7ae9f8ee0abd8c01fd7bc9da354"
   },
+  "res://data/custom_icons/custom_rainbow.png": {
+    "modified": 1797100497,
+    "original_size": [
+      1619.0,
+      972.0
+    ],
+    "resource": "res://assets/render_cache/custom_rainbow-ce788742.res",
+    "sha256": "667c032b5359a63f48b0bc27f5f87eb511e7129a7cb40cbbeacf32a74848e154"
+  },
+  "res://data/custom_icons/custom_red_dye.png": {
+    "modified": 1797274586,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_red_dye-d346d922.res",
+    "sha256": "cb3ad2448e0349598e77054e1cf43f2c6a13f440c91b6248c48d0b4a356ee3ae"
+  },
+  "res://data/custom_icons/custom_red_sand.png": {
+    "modified": 1797201772,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_red_sand-14ad9a19.res",
+    "sha256": "6d6c791c165321eefd434888dad994481bbf520c97311988da788f7b2a96b92f"
+  },
+  "res://data/custom_icons/custom_ring.png": {
+    "modified": 1797457608,
+    "original_size": [
+      1254,
+      1254
+    ],
+    "resource": "res://assets/render_cache/custom_ring-a6ab6f9c.res",
+    "sha256": "7247f7a8e243a82fc05cb90e969ddf83e15ca8ac4306af11d2a1a4a912fe3148"
+  },
   "res://data/custom_icons/custom_river.png": {
     "modified": 1796751554,
     "original_size": [
@@ -755,6 +1142,15 @@
     "resource": "res://assets/render_cache/custom_river-8a2bd3a3.res",
     "sha256": "92204db95ac5a633a67c96a22169d7736df684339dfbbaae609e51896f2dd731"
   },
+  "res://data/custom_icons/custom_rock_crystal.png": {
+    "modified": 1797203746,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_rock_crystal-1d9cd4ee.res",
+    "sha256": "7c413edbc60743c5b8bc9adb234db0d1054f10b0990bb89836991e384461a59d"
+  },
   "res://data/custom_icons/custom_rockslide.png": {
     "modified": 1796818501,
     "original_size": [
@@ -763,6 +1159,15 @@
     ],
     "resource": "res://assets/render_cache/custom_rockslide-4fcf6e01.res",
     "sha256": "8b5eb1ff4cae727ed471d98cc8fc58abaa54ee1e0438559c19282933432d44ac"
+  },
+  "res://data/custom_icons/custom_rust.png": {
+    "modified": 1797274285,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_rust-ca6a3234.res",
+    "sha256": "e7aff34f903f5183c842488728f05a660f2d94a60dbf4e664990b6de9b9cd519"
   },
   "res://data/custom_icons/custom_salt.png": {
     "modified": 1796780043,
@@ -782,6 +1187,15 @@
     "resource": "res://assets/render_cache/custom_sandstone_bricks-b341fe23.res",
     "sha256": "8daa438fe543e56b2307f238471d4654b9b6bd59d939eae3214893306597a537"
   },
+  "res://data/custom_icons/custom_saturn.png": {
+    "modified": 1797197681,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_saturn-2cc44cc0.res",
+    "sha256": "f989b46f9f550b1fc666ae5fb9ba62503e9a26a1468195dccdba7c273b326f26"
+  },
   "res://data/custom_icons/custom_savanna.png": {
     "modified": 1796752800,
     "original_size": [
@@ -799,6 +1213,15 @@
     ],
     "resource": "res://assets/render_cache/custom_sea-56c36033.res",
     "sha256": "9e764b8ae5ac0aa0c6030eb23826e95b079902b4daa61b37ae896599ebed10cd"
+  },
+  "res://data/custom_icons/custom_silver.png": {
+    "modified": 1797456726,
+    "original_size": [
+      1536,
+      1024
+    ],
+    "resource": "res://assets/render_cache/custom_silver-5550ff58.res",
+    "sha256": "4bc801c4d44357bcd5e4ec571432b19daa876a14c05d6147c162489bc71ceaeb"
   },
   "res://data/custom_icons/custom_snow.png": {
     "modified": 1796780776,
@@ -836,6 +1259,69 @@
     "resource": "res://assets/render_cache/custom_snowman-605d97b6.res",
     "sha256": "4a73dd448aa5311c6b1a2a15e4a1381cc190bb54bdf810da2c8c416298526d42"
   },
+  "res://data/custom_icons/custom_spyglass.png": {
+    "modified": 1797105920,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_spyglass-8cdde164.res",
+    "sha256": "6b2f08213d7f0bc74da9cd7e2f2c58fbecba405366dfd788ac388a85cbfc8543"
+  },
+  "res://data/custom_icons/custom_star.png": {
+    "modified": 1797101857,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_star-733c7d23.res",
+    "sha256": "d5a5d5cd39c0870f08be21a89d56d200edb423d072112e8ca7e51cf2ad1d30c0"
+  },
+  "res://data/custom_icons/custom_steel.png": {
+    "modified": 1797456676,
+    "original_size": [
+      1254,
+      1254
+    ],
+    "resource": "res://assets/render_cache/custom_steel-eb4af31c.res",
+    "sha256": "5ca69b14077946971f46174fdeec627b7234c3e7a7077e1be9c8af5d93231a04"
+  },
+  "res://data/custom_icons/custom_sulfur.png": {
+    "modified": 1797456796,
+    "original_size": [
+      1254,
+      1254
+    ],
+    "resource": "res://assets/render_cache/custom_sulfur-c2afae15.res",
+    "sha256": "53a0325ff2877f57e01fadc88312ffba49841f2b641ba4d751cd2983277e9154"
+  },
+  "res://data/custom_icons/custom_sun.png": {
+    "modified": 1797100800,
+    "original_size": [
+      1536.0,
+      1024.0
+    ],
+    "resource": "res://assets/render_cache/custom_sun-4be35b8a.res",
+    "sha256": "2ce3ddd089ce0367306796ab2771733baccc95ee63bb2078f4e5931dba7f8968"
+  },
+  "res://data/custom_icons/custom_swamp.png": {
+    "modified": 1796836945,
+    "original_size": [
+      1774.0,
+      887.0
+    ],
+    "resource": "res://assets/render_cache/custom_swamp-4d2e1f7e.res",
+    "sha256": "3f083eed85b3cde77e5fa7905dbc5e497614ebd33268c7fbff849847ded1b746"
+  },
+  "res://data/custom_icons/custom_telescope.png": {
+    "modified": 1797108711,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_telescope-b2ab8c96.res",
+    "sha256": "783b92c3dbe1fe9af263d1a9c68ce6f1fdcc59a8cf9c8c31a95c5890b47f4c2a"
+  },
   "res://data/custom_icons/custom_thermometer.png": {
     "modified": 1796780952,
     "original_size": [
@@ -844,6 +1330,51 @@
     ],
     "resource": "res://assets/render_cache/custom_thermometer-4c7feb06.res",
     "sha256": "0e11cf0ac01b1febc4a4159f47c721683fd2055f8fc550d75d19cbb46dc7b35f"
+  },
+  "res://data/custom_icons/custom_tundra.png": {
+    "modified": 1796836331,
+    "original_size": [
+      1774.0,
+      887.0
+    ],
+    "resource": "res://assets/render_cache/custom_tundra-08005292.res",
+    "sha256": "64dbf6ed39f8f524e20b505693b44f309c5dfe8edfd0f22f4c10b99249a47f96"
+  },
+  "res://data/custom_icons/custom_uranus.png": {
+    "modified": 1797108943,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_uranus-10b57091.res",
+    "sha256": "d28318ce322a0a44a117b364ce9fc8671f86096848a29f9853eb337960f9e8ea"
+  },
+  "res://data/custom_icons/custom_urn.png": {
+    "modified": 1797107734,
+    "original_size": [
+      1448.0,
+      1086.0
+    ],
+    "resource": "res://assets/render_cache/custom_urn-40f6a230.res",
+    "sha256": "14a2cdb01835c874de8f0f50e8e0aa40e7a5515d11f4e8be2c97a426a4ae4780"
+  },
+  "res://data/custom_icons/custom_venus.png": {
+    "modified": 1797287201,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_venus-c0d1d39d.res",
+    "sha256": "d65fb4caccf78c511a32f229209c1d57bd1944ffb965cd4522f5623fed5e96f3"
+  },
+  "res://data/custom_icons/custom_void.png": {
+    "modified": 1797085683,
+    "original_size": [
+      1254.0,
+      1254.0
+    ],
+    "resource": "res://assets/render_cache/custom_void-160b3845.res",
+    "sha256": "0d9920cea5c6eabe60125f3cdfab0e57a02589a416d726206a43484e633577ee"
   },
   "res://data/custom_icons/custom_volcano.png": {
     "modified": 1796751437,

@@ -52,7 +52,7 @@ func run() -> void:
 	ui.show_page()
 	var snowman_panel = ui.entries.get_children().filter(func(panel): return panel.get_meta("achievement_id") == "melt_snowman")[0]
 	check(snowman_panel.get_child(0).get_child(0).texture == game.texture("custom_snowman"), "The locked achievement must always show the Snowman icon")
-	check(snowman_panel.get_child(0).get_child(1).text == "Stop bałwana", "Achievement name must be localized")
+	check(snowman_panel.get_child(0).get_child(1).get_child(0).text == "Stop bałwana", "Achievement name must be localized")
 	game.go_back()
 	game.clear_board(false)
 	var snowman = game.add_token("custom_snowman", Vector2(30, 30))
@@ -60,7 +60,7 @@ func run() -> void:
 	game.attempt_combine(snowman, fire)
 	check(ui.popup.visible and ui.current_id == "melt_snowman" and ui.popup_icon.texture == game.texture("custom_snowman"), "Unlocking must show the gold popup with the Snowman cover")
 	ui.refresh()
-	check(ui.entries.get_child(-1).get_meta("achievement_id") == "melt_snowman" and ui.entries.get_child(-1).get_theme_stylebox("panel").border_color == ui.GOLD, "Earned Snowman achievement must have a gold border and move to the bottom")
+	check(ui.entries.get_child(-1).get_meta("achievement_id") == "melt_snowman" and ui.entries.get_child(-1).get_theme_stylebox("panel").border_color == Color.BLACK, "Earned Snowman achievement must have a thick black border and move to the bottom")
 	game.show_settings()
 	var body = game.page_bodies[0]
 	check(body.find_child("SupportDevelopmentButton", true, false).text == "Wesprzyj rozwój" and body.find_child("FeedbackButton", true, false).text == "Feedback" and body.find_child("MoreAppsButton", true, false).text == "Pozostałe projekty", "Settings must expose the three requested buttons")

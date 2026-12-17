@@ -13,7 +13,9 @@
         "fire"
       ]
     ],
-    "icon": "obsidian"
+    "icon": "obsidian",
+    "description": "Połącz obsydian z obsydianem lub ogniem.",
+    "description_en": "Combine Obsidian with Obsidian or Fire."
   },
   {
     "id": "melt_snowman",
@@ -25,6 +27,44 @@
         "category:custom_hot"
       ]
     ],
-    "icon": "custom_snowman"
+    "icon": "custom_snowman",
+    "description": "Połącz bałwana z dowolnym elementem z kategorii Gorące.",
+    "description_en": "Combine Snowman with any element in the Hot category."
+  },
+  {
+    "id": "now_you_are_blind",
+    "name": "Teraz jesteś ślepy",
+    "name_en": "Now you are blind",
+    "pairs": [
+      [
+        "custom_telescope",
+        "custom_sun"
+      ],
+      [
+        "custom_telescope",
+        "custom_star"
+      ]
+    ],
+    "icon": "custom_telescope",
+    "description": "Połącz teleskop ze Słońcem lub gwiazdą.",
+    "description_en": "Combine Telescope with Sun or Star."
+  },
+  {
+    "id": "all_elements",
+    "name": "Pełna kolekcja",
+    "name_en": "Complete Collection",
+    "pairs": [],
+    "icon": "res://assets/settings_apps.svg",
+    "description": "Odblokuj wszystkie elementy.",
+    "description_en": "Discover every element."
+  },
+  {
+    "id": "all_recipes",
+    "name": "Mistrz alchemii",
+    "name_en": "Alchemy Master",
+    "pairs": [],
+    "icon": "res://assets/trophy.svg",
+    "description": "Wykonaj wszystkie receptury.",
+    "description_en": "Use every recipe."
   }
 ]

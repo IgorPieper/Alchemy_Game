@@ -172,6 +172,7 @@ func apply_import() -> void:
 		report(result.error, false)
 		return
 	game.achievement_ui.clear()
+	game.challenge_ui.clear_notification()
 	game.clear_board(false)
 	game.reset_undo()
 	game.spawn_starters()

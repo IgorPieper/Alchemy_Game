@@ -3,6 +3,7 @@ extends RefCounted
 const GOLD = Color("d7b45b")
 const DURATION = 5.0
 var game
+var grayscale: ShaderMaterial
 var page: PanelContainer
 var entries: VBoxContainer
 var popup: PanelContainer
@@ -22,10 +23,17 @@ func achievement_name(entry: Dictionary) -> String:
 func achievement_icon(entry: Dictionary) -> Texture2D:
 	if game.state.catalog.has(entry.icon):
 		return game.texture(entry.icon)
+	if entry.icon.begins_with("res://assets/") and entry.icon.get_extension() == "svg" and ResourceLoader.exists(entry.icon):
+		return load(entry.icon)
+	if entry.icon.begins_with("res://") or entry.icon.begins_with("user://") or entry.icon.is_absolute_path():
+		var prepared = game.ElementArt.load_prepared(entry.icon, game.state.resolved_content_texture(entry.icon))
+		return prepared if prepared != null else game.ElementArt.from_image(game.state.read_custom_image(entry.icon))
 	var path: String = game.state.base_catalog.get(entry.icon, {}).get("texture", "")
 	return game.ElementArt.load_prepared("res://" + path) if not path.is_empty() else null
 
 func build() -> void:
+	grayscale = ShaderMaterial.new()
+	grayscale.shader = preload("res://assets/completed_icon.gdshader")
 	var screen = game.make_page("achievements", func(): game.navigate("game"))
 	page = screen.page
 	page.name = "AchievementsScreen"
@@ -108,7 +116,10 @@ func refresh() -> void:
 		var earned = achievement.id in game.state.achievements
 		var panel = PanelContainer.new()
 		panel.set_meta("achievement_id", achievement.id)
-		panel.add_theme_stylebox_override("panel", game.box(Color("191d29"), 10, GOLD if earned else Color("363b4d")))
+		var frame = game.box(Color("191d29"), 10, Color.BLACK if earned else Color("363b4d"))
+		if earned:
+			frame.set_border_width_all(4)
+		panel.add_theme_stylebox_override("panel", frame)
 		entries.add_child(panel)
 		var row = HBoxContainer.new()
 		row.add_theme_constant_override("separation", 16)
@@ -119,11 +130,22 @@ func refresh() -> void:
 		icon.custom_minimum_size = Vector2(64, 64)
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		icon.texture = achievement_icon(achievement)
+		icon.material = grayscale if earned else null
 		row.add_child(icon)
 		var title = game.element_label(achievement_name(achievement), 18)
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		row.add_child(title)
+		var description: String = game.state.achievement_requirement(achievement)
+		if not description.is_empty():
+			var text = VBoxContainer.new()
+			text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(text)
+			text.add_child(title)
+			var details = game.label(description, 14, game.MUTED)
+			details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			text.add_child(details)
+		else:
+			row.add_child(title)
 
 func show_page() -> void:
 	if not game.state.achievements_enabled:

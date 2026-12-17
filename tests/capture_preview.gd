@@ -49,6 +49,48 @@ func run() -> void:
 		if OS.get_cmdline_user_args().has("--developer-preview"):
 			game.state.tools_unlocked = true
 			game.show_developer()
+		if OS.get_cmdline_user_args().has("--challenges-preview"):
+			game.challenge_ui.show_page()
+		if OS.get_cmdline_user_args().has("--world-challenge-preview") or OS.get_cmdline_user_args().has("--challenge-picker-preview"):
+			var definition = game.state.challenge_definition("world_regions")
+			if "custom_continent" not in game.state.unlocked:
+				game.state.unlocked.append("custom_continent")
+			for id in definition.regions:
+				if id not in game.state.unlocked:
+					game.state.unlocked.append(id)
+			game.state.challenge_progress["world_regions"] = definition.regions.slice(0, 3) + ["fire", "", "", "", "", ""]
+			game.challenge_ui.show_detail()
+			if OS.get_cmdline_user_args().has("--challenge-picker-preview"):
+				game.challenge_ui.detail_scroll.ensure_control_visible(game.challenge_ui.picker_search)
+		if OS.get_cmdline_user_args().has("--challenge-editor-preview"):
+			game.state.tools_unlocked = true
+			game.challenge_editor.open()
+			game.challenge_editor.form.name_en = "Explore the waters"
+			game.challenge_editor.form.name_pl = "Odkryj wody"
+			game.challenge_editor.form.reward_type = "achievement"
+			game.challenge_editor.form.reward_en = "Water explorer"
+			game.challenge_editor.form.reward_pl = "Odkrywca wód"
+			game.challenge_editor.form.description_en = "Discover different bodies of water."
+			game.challenge_editor.form.description_pl = "Odkryj różne zbiorniki wodne."
+			game.challenge_editor.form.icon = "res://assets/elements/water.png"
+			game.challenge_editor.form.members = ["water", "puddle", "pond"]
+			game.challenge_editor.form.required = 2
+			game.challenge_editor.build_form()
+		if OS.get_cmdline_user_args().has("--challenge-unlock-preview"):
+			if "custom_continent" not in game.state.unlocked:
+				game.state.unlocked.append("custom_continent")
+			game.state.seen_challenges.clear()
+			game.challenge_ui.unlock_queue = ["world_regions"]
+			game.challenge_ui.show_next_unlock()
+			game.challenge_ui.update_badge()
+		if OS.get_cmdline_user_args().has("--cards-preview"):
+			game.state.tools_unlocked = true
+			game.cards_ui.open()
+		if OS.get_cmdline_user_args().has("--card-details-preview") or OS.get_cmdline_user_args().has("--edit-card-preview"):
+			game.state.tools_unlocked = true
+			game.cards_ui.show_detail("custom_niebo")
+			if OS.get_cmdline_user_args().has("--edit-card-preview"):
+				game.content_editor.edit_item("custom_niebo")
 		var settings_preview = OS.get_cmdline_user_args().has("--settings-preview") or OS.get_cmdline_user_args().has("--settings-links-preview")
 		var category_recipe_preview = OS.get_cmdline_user_args().has("--category-recipe-preview")
 		var editor_kind := ""
@@ -115,6 +157,9 @@ func run() -> void:
 			game.highlight_element(game.tokens[1], game.RECIPE_BRONZE)
 		await RenderingServer.frame_post_draw
 		var filename = "desktop" if dimensions.x > 760 else "android-layout"
+		for preview in ["challenges", "world-challenge", "challenge-picker", "challenge-editor", "challenge-unlock", "cards", "card-details", "edit-card"]:
+			if OS.get_cmdline_user_args().has("--" + preview + "-preview"):
+				filename = preview + "-" + filename
 		if artwork_preview:
 			filename = "art-" + filename
 		if OS.get_cmdline_user_args().has("--feedback-preview"):

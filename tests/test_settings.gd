@@ -91,8 +91,10 @@ func run() -> void:
 	check(not game.tools_tiles.visible, "Wrong code must keep extra tiles hidden")
 	game.code_input.text = "Igor Pieper"
 	game.submit_code()
-	check(game.tools_tiles.visible and game.tools_tiles.get_child_count() == 1 and game.developer_tiles.get_child_count() == 4, "Code must reveal one Developer panel tile, with tools on its own page")
+	check(game.tools_tiles.visible and game.tools_tiles.get_child_count() == 1 and game.developer_tiles.get_children().filter(func(node): return node is Button).size() == 6, "Code must reveal one Developer panel tile, with tools on its own page")
 	game.unlock_everything()
+	while not game.catalog_pending.is_empty():
+		await process_frame
 	check(game.grid.get_child_count() + game.completed_grid.get_child_count() == game.state.catalog.size(), "Unlock-all must refresh the visible collection")
 	game.sort_picker.item_selected.emit(2)
 	check(game.state.sort_mode == 2, "Settings dropdown must apply sorting")

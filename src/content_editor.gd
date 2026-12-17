@@ -42,6 +42,7 @@ var picker_search: LineEdit
 var inline_context: Dictionary = {}
 var editing_recipe: Dictionary = {}
 var editing_category := ""
+var editing_item := ""
 
 func _init(owner) -> void:
 	game = owner
@@ -82,7 +83,8 @@ func open(type: String) -> void:
 	inline_context.clear()
 	editing_recipe.clear()
 	editing_category = ""
-	form = {"name_en": "", "name_pl": "", "icon": "" if type == "item" else "water", "members": [], "a": "", "b": "", "outputs": [], "excluded1": [], "excluded2": [], "replace": false, "saved": false}
+	editing_item = ""
+	form = {"name_en": "", "name_pl": "", "icon": "" if type == "item" else "water", "members": [], "a": "", "b": "", "outputs": [], "excluded1": [], "excluded2": [], "replace": false, "saved": false, "required_challenge": ""}
 	build_form()
 	game.navigate("editor")
 
@@ -99,9 +101,21 @@ func edit_recipe(a: String, b: String) -> void:
 	form.a = a
 	form.b = b
 	form.outputs = outputs.duplicate()
+	form.required_challenge = matching[0].get("required_challenge", "")
 	var same_order = matching[0].element1 == a
 	form.excluded1 = matching[0].get("excluded1" if same_order else "excluded2", []).duplicate()
 	form.excluded2 = matching[0].get("excluded2" if same_order else "excluded1", []).duplicate()
+	build_form()
+
+func edit_item(id: String) -> void:
+	if not game.state.tools_unlocked or not game.state.catalog.has(id):
+		return
+	open("item")
+	editing_item = id
+	form.name_en = game.state.catalog[id].name_en
+	form.name_pl = game.state.catalog[id].name
+	form.icon = game.state.catalog[id].texture
+	form.image_ready = true
 	build_form()
 
 func edit_category(id: String) -> void:
@@ -259,7 +273,7 @@ func assign_output(index: int, id: String) -> void:
 		form.outputs.append(id)
 
 func draft_recipe() -> Dictionary:
-	return game.state.make_recipe(form.a, form.b, form.outputs, form.get("excluded1", []), form.get("excluded2", []))
+	return game.state.make_recipe(form.a, form.b, form.outputs, form.get("excluded1", []), form.get("excluded2", []), form.get("required_challenge", ""))
 
 func existing_conflicts() -> Array:
 	if kind != "recipe" or form.a.is_empty() or form.b.is_empty():
@@ -343,15 +357,14 @@ func accept_exclusions() -> void:
 		return
 	if exclusion_done_button.disabled:
 		return
-	var result = game.state.update_recipe(editing_recipe.a, editing_recipe.b, form.a, form.b, form.outputs, false, editing_recipe.outputs, form.excluded1, form.excluded2)
+	var result = game.state.update_recipe(editing_recipe.a, editing_recipe.b, form.a, form.b, form.outputs, false, editing_recipe.outputs, form.excluded1, form.excluded2, form.get("required_challenge", ""))
 	if not result.ok:
 		exclusion_feedback.text = game.t(result.error)
 		exclusion_feedback.show()
 		return
 	direct_exclusions = false
 	game.refresh_catalog()
-	game.populate_recipes()
-	game.navigate("recipes")
+	game.return_to_recipe_browser()
 
 func close_exclusions() -> void:
 	if direct_exclusions:
@@ -406,7 +419,7 @@ func build_form() -> void:
 	clear_body(editor_body)
 	fields.clear()
 	recipe_slots.clear()
-	var section = game.settings_section(editor_body, "edit_category" if not editing_category.is_empty() else ("edit_recipe" if kind == "recipe" and not editing_recipe.is_empty() else "create_" + kind))
+	var section = game.settings_section(editor_body, "edit_card" if not editing_item.is_empty() else ("edit_category" if not editing_category.is_empty() else ("edit_recipe" if kind == "recipe" and not editing_recipe.is_empty() else "create_" + kind)))
 	if kind in ["item", "category"]:
 		named_field(section, "name_en")
 		named_field(section, "name_pl")
@@ -436,7 +449,30 @@ func build_form() -> void:
 		equation.add_child(equation_symbol("="))
 		for index in mini(MAX_OUTPUTS, form.outputs.size() + 1):
 			equation.add_child(recipe_slot("outputs", index))
+		section.add_child(game.label(game.t("recipe_requirement"), 15, game.MUTED))
+		var requirement = OptionButton.new()
+		requirement.name = "RecipeChallengeRequirement"
+		requirement.custom_minimum_size.y = 48
+		requirement.add_item(game.t("no_requirement"))
+		requirement.set_item_metadata(0, "")
+		for definition in game.state.challenge_definitions:
+			requirement.add_item(definition.name if game.state.language == "pl" else definition.name_en)
+			var index = requirement.item_count - 1
+			requirement.set_item_metadata(index, definition.id)
+			if form.get("required_challenge", "") == definition.id:
+				requirement.select(index)
+		requirement.item_selected.connect(func(index):
+			form.required_challenge = requirement.get_item_metadata(index)
+			form.replace = false
+			form.erase("replacement_signature")
+			update_save_enabled()
+		)
+		section.add_child(requirement)
 		build_recipe_conflicts(section)
+	if not editing_item.is_empty():
+		var notice = game.label(game.t("card_delete_notice"), 14, game.MUTED)
+		notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		section.add_child(notice)
 	feedback = game.label("", 14, game.MUTED)
 	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	feedback.hide()
@@ -651,7 +687,7 @@ func begin_inline_content(type: String) -> void:
 	inline_context = {"form": form.duplicate(true), "key": picker_key, "multi": picker_multi, "categories": picker_categories, "tab": picker_tab, "filter": picker_filter, "editing_recipe": editing_recipe.duplicate(true), "output_index": picker_output_index}
 	editing_recipe.clear()
 	kind = type
-	form = {"name_en": "", "name_pl": "", "icon": "" if type == "item" else "water", "members": [], "a": "", "b": "", "outputs": [], "excluded1": [], "excluded2": [], "replace": false, "saved": false}
+	form = {"name_en": "", "name_pl": "", "icon": "" if type == "item" else "water", "members": [], "a": "", "b": "", "outputs": [], "excluded1": [], "excluded2": [], "replace": false, "saved": false, "required_challenge": ""}
 	build_form()
 	game.navigate("editor")
 
@@ -686,8 +722,12 @@ func back_from_editor() -> void:
 		restore_recipe()
 	elif kind == "category" and not editing_category.is_empty():
 		submit()
+	elif not editing_item.is_empty():
+		game.cards_ui.show_detail(editing_item)
+	elif not editing_recipe.is_empty():
+		game.return_to_recipe_browser()
 	else:
-		game.navigate("recipes" if not editing_recipe.is_empty() else "developer")
+		game.navigate("developer")
 
 func submit() -> void:
 	if form.saved:
@@ -701,7 +741,8 @@ func submit() -> void:
 		return
 	var result: Dictionary
 	match kind:
-		"item": result = game.state.create_item(form.name_en, form.name_pl, form.icon)
+		"item":
+			result = game.state.create_item(form.name_en, form.name_pl, form.icon) if editing_item.is_empty() else game.state.update_item(editing_item, form.name_en, form.name_pl, form.icon)
 		"category":
 			if editing_category.is_empty():
 				result = game.state.create_category(form.name_en, form.name_pl, form.members, form.icon)
@@ -709,10 +750,16 @@ func submit() -> void:
 				result = game.state.update_category(editing_category, form.name_en, form.name_pl, form.members, form.icon)
 		"recipe":
 			if editing_recipe.is_empty():
-				result = game.state.create_recipe(form.a, form.b, form.outputs, form.replace, form.excluded1, form.excluded2)
+				result = game.state.create_recipe(form.a, form.b, form.outputs, form.replace, form.excluded1, form.excluded2, form.get("required_challenge", ""))
 			else:
-				result = game.state.update_recipe(editing_recipe.a, editing_recipe.b, form.a, form.b, form.outputs, form.replace, editing_recipe.outputs, form.excluded1, form.excluded2)
+				result = game.state.update_recipe(editing_recipe.a, editing_recipe.b, form.a, form.b, form.outputs, form.replace, editing_recipe.outputs, form.excluded1, form.excluded2, form.get("required_challenge", ""))
 	if result.ok:
+		if kind == "item" and not editing_item.is_empty():
+			var id = editing_item
+			editing_item = ""
+			game.refresh_item_visuals(id)
+			game.cards_ui.show_detail(id)
+			return
 		game.refresh_catalog()
 		if kind in ["item", "category"] and not inline_context.is_empty():
 			restore_recipe(result.id)
@@ -725,8 +772,7 @@ func submit() -> void:
 		if kind == "recipe" and not editing_recipe.is_empty():
 			editing_recipe.clear()
 			game.recipe_feedback_key = "recipe_edited"
-			game.populate_recipes()
-			game.navigate("recipes")
+			game.return_to_recipe_browser()
 			return
 		if kind == "recipe":
 			open("recipe")

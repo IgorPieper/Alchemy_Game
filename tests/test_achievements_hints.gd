@@ -74,7 +74,7 @@ func run() -> void:
 	check(ui.entries.get_child(0).get_child(0).get_child(0) is TextureRect, "Unlocked achievements must reveal their artwork")
 	state.achievement_definitions.append({"id": "test_locked", "name": "Test", "name_en": "Test", "icon": "obsidian", "pairs": []})
 	ui.refresh()
-	check(ui.entries.get_children().any(func(panel): return panel.get_meta("achievement_id") == "test_locked" and panel.get_child(0).get_child(1).text == "Test") and ui.entries.get_child(-1).get_meta("achievement_id") == "nether_portal" and ui.entries.get_child(-1).get_theme_stylebox("panel").border_color == ui.GOLD, "Earned achievements must move below locked achievements and have a gold border")
+	check(ui.entries.get_children().any(func(panel): return panel.get_meta("achievement_id") == "test_locked" and panel.get_child(0).get_child(1).text == "Test") and ui.entries.get_child(-1).get_meta("achievement_id") == "nether_portal" and ui.entries.get_child(-1).get_theme_stylebox("panel").border_color == Color.BLACK, "Earned achievements must move below locked achievements and have a thick black border")
 	check(ui.entries.get_child(0).get_theme_stylebox("panel").border_color != ui.GOLD, "Locked achievements must retain the neutral border")
 	state.achievement_definitions.pop_back()
 	ui.refresh()

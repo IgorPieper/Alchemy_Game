@@ -13,6 +13,8 @@ const MAX_TOKENS = 64
 const RECIPE_BATCH_SIZE = 16
 const DISCOVERY_GOLD = Color("d7b45b")
 const RECIPE_BRONZE = Color("b27947")
+const BLACK_HOLE_RADIUS = 76.0
+var black_hole_drag_victims: Array = []
 const SUPPORT_URL = "https://igorpieper.github.io/#support"
 const MORE_APPS_URL = "https://igorpieper.github.io"
 const FEEDBACK_EMAIL = "mailbiznesowypike@gmail.com"
@@ -36,6 +38,13 @@ var collection_scroll: ScrollContainer
 var catalog_tiles: Dictionary = {}
 var empty_catalog_label: Label
 var catalog_revision := 0
+var catalog_streaming := false
+var catalog_pending: Array = []
+var catalog_resource_jobs: Dictionary = {}
+var catalog_resource_fallback: Dictionary = {}
+var catalog_stream_wanted: Array = []
+var catalog_stream_completed: Dictionary = {}
+var catalog_stream_anchor: Dictionary = {}
 var last_catalog_filter := ""
 var undo_button: Button
 var undo_snapshot: Array = []
@@ -93,10 +102,20 @@ var code_apply_button: Button
 var last_keyboard_height := -1
 var content_editor
 var achievement_ui
+var challenge_ui
+var challenge_editor
+var cards_ui
+var recipe_origin_card := ""
+var challenges_button: Button
 var app_settings
 var achievements_button: Button
+var content_export
 var developer_page: PanelContainer
 var developer_tiles: VBoxContainer
+var hint_ids: Array = []
+var hint_state_id := 0
+var hint_content_hash := 0
+var hint_previous_unlocked: Array = []
 var hint_strip: HFlowContainer
 var recipe_delete_page: PanelContainer
 var recipe_delete_body: VBoxContainer
@@ -111,6 +130,8 @@ var tools_tiles: PanelContainer
 func _ready() -> void:
 	if DisplayServer.get_name() != "headless":
 		DisplayServer.window_set_title(str(ProjectSettings.get_setting("application/config/name")))
+		var window_icon = load("res://assets/icon.svg").get_image()
+		DisplayServer.set_icon(window_icon)
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	state.load_custom_content()
 	state.load_progress()
@@ -284,6 +305,23 @@ func build_interface() -> void:
 	achievements_button.expand_icon = true
 	achievements_button.add_theme_constant_override("icon_max_width", 22)
 	achievements_button.custom_minimum_size = Vector2(48, 48)
+	challenges_button = button("", func(): challenge_ui.show_page())
+	challenges_button.name = "ChallengesButton"
+	challenges_button.icon = load("res://assets/challenges.svg")
+	challenges_button.expand_icon = true
+	bind_text(challenges_button, "challenges", "tooltip_text")
+	for action in [challenges_button, achievements_button, settings_button]:
+		action.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		action.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+		action.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		action.custom_minimum_size = Vector2(44, 44)
+		action.add_theme_constant_override("icon_max_width", 20)
+		for style_name in ["normal", "hover", "pressed", "focus"]:
+			var style = theme.get_stylebox(style_name, "Button").duplicate()
+			style.content_margin_left = 6
+			style.content_margin_right = 6
+			action.add_theme_stylebox_override(style_name, style)
+	shelf_title.add_child(challenges_button)
 	shelf_title.add_child(achievements_button)
 	shelf_title.add_child(settings_button)
 	progress_bar = ProgressBar.new()
@@ -358,6 +396,12 @@ func build_interface() -> void:
 	build_settings()
 	achievement_ui = preload("res://src/achievement_ui.gd").new(self)
 	achievement_ui.build()
+	challenge_ui = preload("res://src/challenge_ui.gd").new(self)
+	challenge_ui.build()
+	challenge_editor = preload("res://src/challenge_editor.gd").new(self)
+	challenge_editor.build()
+	cards_ui = preload("res://src/cards_ui.gd").new(self)
+	cards_ui.build()
 
 func adapt_layout() -> void:
 	if content == null:
@@ -366,6 +410,13 @@ func adapt_layout() -> void:
 	content.vertical = mobile
 	if achievement_ui != null:
 		achievement_ui.layout()
+	if challenge_ui != null:
+		challenge_ui.resize_grids()
+		challenge_ui.layout_notification()
+	if challenge_editor != null:
+		challenge_editor.resize_grid()
+	if cards_ui != null:
+		cards_ui.resize_grid()
 	library.custom_minimum_size = Vector2(0, 420 if main_collection_header.visible else 340) if mobile else Vector2(330, 0)
 	library.size_flags_vertical = Control.SIZE_EXPAND_FILL if mobile else Control.SIZE_FILL
 	library.size_flags_stretch_ratio = 0.85 if mobile else 1.0
@@ -398,11 +449,15 @@ func adapt_layout() -> void:
 	last_keyboard_height = -1
 
 func _process(_delta: float) -> void:
+	advance_catalog_queue()
+	absorb_nearby_elements()
 	if achievement_ui != null:
 		achievement_ui.tick(_delta)
+	if challenge_ui != null:
+		challenge_ui.tick(_delta)
 	if not OS.has_feature("mobile") or not is_instance_valid(settings_scroll):
 		return
-	var keyboard_height = DisplayServer.virtual_keyboard_get_height() if current_screen in ["settings", "editor", "picker"] else 0
+	var keyboard_height = DisplayServer.virtual_keyboard_get_height() if current_screen in ["settings", "editor", "picker", "challenge", "challenge_editor", "challenge_members"] else 0
 	if keyboard_height == last_keyboard_height:
 		return
 	last_keyboard_height = keyboard_height
@@ -416,6 +471,15 @@ func _process(_delta: float) -> void:
 	elif current_screen == "picker":
 		active_margin = content_editor.picker_page.get_meta("page_margin")
 		active_scroll = content_editor.picker_scroll
+	elif current_screen == "challenge":
+		active_margin = challenge_ui.detail_page.get_meta("page_margin")
+		active_scroll = challenge_ui.detail_scroll
+	elif current_screen == "challenge_editor":
+		active_margin = challenge_editor.page.get_meta("page_margin")
+		active_scroll = challenge_editor.scroll
+	elif current_screen == "challenge_members":
+		active_margin = challenge_editor.members_page.get_meta("page_margin")
+		active_scroll = challenge_editor.members_scroll
 	active_margin.add_theme_constant_override("margin_bottom", maxi(outer_margin.get_theme_constant("margin_bottom"), inset + 20))
 	var focused = get_viewport().gui_get_focus_owner()
 	if keyboard_height > 0 and focused != null:
@@ -451,7 +515,27 @@ func refresh_hints() -> void:
 	if not state.hints_enabled:
 		hint_strip.show()
 		return
-	var ids = state.available_discoveries(3)
+	var signature = hash([state.recipes, state.categories])
+	if hint_state_id != state.get_instance_id() or signature != hint_content_hash or hint_previous_unlocked.any(func(id): return id not in state.unlocked):
+		hint_ids.clear()
+	hint_state_id = state.get_instance_id()
+	hint_content_hash = signature
+	hint_previous_unlocked = state.unlocked.duplicate()
+	var next = hint_ids.duplicate()
+	next.resize(3)
+	var needs_fill = next.any(func(id): return not id is String or not state.catalog.has(id) or id in state.unlocked)
+	if needs_fill:
+		var candidates = state.available_discoveries(3)
+		for index in next.size():
+			if next[index] is String and state.catalog.has(next[index]) and next[index] not in state.unlocked:
+				continue
+			next[index] = ""
+			for candidate in candidates:
+				if candidate not in next:
+					next[index] = candidate
+					break
+	hint_ids = next.filter(func(id): return id is String and not id.is_empty())
+	var ids = hint_ids
 	if not ids.is_empty():
 		var bulb = TextureRect.new()
 		bulb.name = "HintBulb"
@@ -529,6 +613,8 @@ func restore_collection_scroll(anchor: Dictionary, revision: int) -> void:
 
 func refresh_catalog() -> void:
 	refresh_hints()
+	if challenge_ui != null:
+		challenge_ui.check_unlocks()
 	var anchor = collection_anchor()
 	if current_filter != last_catalog_filter:
 		anchor = {"scroll": 0, "id": "", "offset": 0.0}
@@ -561,10 +647,17 @@ func refresh_catalog() -> void:
 	completed_collection_header.text = ("▸ " if completed_collection_collapsed else "▾ ") + t("collection_completed")
 	grid.visible = not grouped or not main_collection_collapsed
 	completed_grid.visible = grouped and not completed_collection_collapsed
+	catalog_pending.clear()
+	catalog_stream_wanted = wanted
+	catalog_stream_completed = completed
+	catalog_stream_anchor = anchor
 	var main_index = 0
 	var completed_index = 0
 	for id in wanted:
 		if not catalog_tiles.has(id):
+			if catalog_streaming:
+				catalog_pending.append(id)
+				continue
 			catalog_tiles[id] = create_catalog_tile(id)
 		var item = catalog_tiles[id]
 		var caption = item.get_child(0).get_child(1)
@@ -609,6 +702,7 @@ func _exit_tree() -> void:
 			item.free()
 
 func begin_collection_drag(id: String, pointer: Vector2) -> void:
+	black_hole_drag_victims.clear()
 	var before = capture_board()
 	var token = add_token(id, Vector2.ZERO)
 	if token == null:
@@ -720,6 +814,8 @@ func undo_last_move() -> void:
 			var restored = add_token(entry.id, entry.position)
 			if restored != null:
 				restored.position = clamp_position(entry.position, restored.size)
+				if entry.get("absorbed", false):
+					restored.set_meta("absorption_undo", true)
 	reset_undo()
 
 func highlight_element(item: Control, color: Color) -> void:
@@ -780,6 +876,7 @@ func token_input(event: InputEvent, token: Control) -> void:
 				clone_token(token)
 				token.accept_event()
 				return
+			black_hole_drag_victims.clear()
 			pending_drag_snapshot = capture_board()
 			pending_drag_action = true
 			dragging = token
@@ -795,6 +892,10 @@ func token_input(event: InputEvent, token: Control) -> void:
 			token.accept_event()
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not OS.has_feature("mobile") and dragging == null and event.unicode >= 32 and event.unicode != 127 and not event.meta_pressed and (not event.ctrl_pressed or event.alt_pressed) and (not event.alt_pressed or event.ctrl_pressed):
+		var focused = get_viewport().gui_get_focus_owner()
+		if not (focused is LineEdit or focused is TextEdit):
+			focus_active_search(current_screen)
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE and current_screen != "game":
 		go_back()
 		get_viewport().set_input_as_handled()
@@ -811,6 +912,7 @@ func _input(event: InputEvent) -> void:
 			trash_hovered = token_over_trash(dragging) or library.get_global_rect().has_point(event.position)
 			update_trash_style()
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		black_hole_drag_victims.clear()
 		var token = dragging
 		var before = pending_drag_snapshot if pending_drag_action else capture_board()
 		pending_drag_action = false
@@ -888,7 +990,8 @@ func attempt_combine(first: Control, second: Control, before_state: Variant = nu
 				highlight_element(token, DISCOVERY_GOLD)
 			elif result.new_recipe:
 				highlight_element(token, RECIPE_BRONZE)
-	refresh_catalog()
+	if result.get("new_pair", true) or not result.new.is_empty():
+		refresh_catalog()
 	for id in result.results:
 		if catalog_tiles.has(id):
 			if id in result.new:
@@ -1184,13 +1287,15 @@ func build_settings() -> void:
 	developer_page = developer.page
 	developer_page.name = "DeveloperScreen"
 	developer_tiles = developer.body
-	for entry in [["unlock_all", unlock_everything], ["show_recipes", show_all_recipes], ["show_categories", show_categories], ["create_recipe", func(): content_editor.open("recipe")]]:
+	for entry in [["unlock_all", unlock_everything], ["show_cards", func(): cards_ui.open()], ["show_categories", show_categories], ["create_recipe", func(): content_editor.open("recipe")], ["create_challenge", func(): challenge_editor.open()]]:
 		var tile = button("", entry[1])
 		bind_text(tile, entry[0])
 		tile.custom_minimum_size.y = 52
 		tile.add_theme_color_override("font_color", ACCENT)
 		tile.add_theme_stylebox_override("normal", box(Color("202432"), 8, Color("51445f")))
 		developer_tiles.add_child(tile)
+	content_export = preload("res://src/content_export.gd").new(self)
+	content_export.build(developer_tiles)
 	var recipes = make_page("all_recipes", show_developer)
 	recipes_page = recipes.page
 	recipes_page.name = "RecipesScreen"
@@ -1247,7 +1352,7 @@ func build_settings() -> void:
 	categories_page = groups.page
 	categories_page.name = "CategoriesScreen"
 	category_entries = groups.body
-	var category_details = make_page("category", func(): navigate("recipes"))
+	var category_details = make_page("category", return_to_recipe_browser)
 	category_details_page = category_details.page
 	category_details_page.name = "CategoryDetailsScreen"
 	category_details_body = category_details.body
@@ -1280,6 +1385,15 @@ func navigate(screen: String) -> void:
 	if screen == "achievements" and not state.achievements_enabled:
 		screen = "game"
 	current_screen = screen
+	if challenge_ui != null:
+		challenge_ui.page.visible = screen == "challenges"
+		challenge_ui.detail_page.visible = screen == "challenge"
+	if challenge_editor != null:
+		challenge_editor.page.visible = screen == "challenge_editor"
+		challenge_editor.members_page.visible = screen == "challenge_members"
+	if cards_ui != null:
+		cards_ui.page.visible = screen == "cards"
+		cards_ui.details_page.visible = screen == "card_details"
 	outer_margin.visible = screen == "game"
 	settings_page.visible = screen == "settings"
 	recipes_page.visible = screen == "recipes"
@@ -1302,12 +1416,32 @@ func navigate(screen: String) -> void:
 	for page_margin in page_margins:
 		page_margin.add_theme_constant_override("margin_bottom", outer_margin.get_theme_constant("margin_bottom"))
 	get_viewport().gui_release_focus()
+	if screen != "challenge":
+		focus_active_search.call_deferred(screen)
 	if OS.has_feature("mobile"):
 		DisplayServer.virtual_keyboard_hide()
 
 func go_back() -> void:
+	if current_screen == "cards":
+		show_developer()
+		return
+	if current_screen == "card_details":
+		cards_ui.open()
+		return
+	if current_screen == "challenge_members":
+		challenge_editor.return_to_form()
+		return
+	if current_screen == "challenge_editor":
+		show_developer()
+		return
+	if current_screen == "challenge":
+		challenge_ui.show_page()
+		return
+	if current_screen == "challenges":
+		navigate("game")
+		return
 	if current_screen == "category_details":
-		navigate("recipes")
+		return_to_recipe_browser()
 		return
 	if current_screen == "recipe_exclusions":
 		content_editor.close_exclusions()
@@ -1358,6 +1492,9 @@ func change_language(locale: String) -> void:
 	refresh_catalog()
 	achievement_ui.refresh()
 	app_settings.localize()
+	challenge_ui.localize()
+	challenge_editor.localize()
+	cards_ui.localize()
 	if not feedback_key.is_empty():
 		code_feedback.text = t(feedback_key) % feedback_arguments if not feedback_arguments.is_empty() else t(feedback_key)
 	if current_screen == "recipes":
@@ -1394,6 +1531,7 @@ func confirm_delete_progress() -> void:
 func reset_game() -> void:
 	state.reset_progress()
 	achievement_ui.clear()
+	challenge_ui.clear_notification()
 	clear_board(false)
 	reset_undo()
 	spawn_starters()
@@ -1409,13 +1547,16 @@ func reset_game() -> void:
 func unlock_everything() -> void:
 	if not state.tools_unlocked:
 		return
-	state.unlock_all()
+	var awards = state.unlock_all()
+	catalog_streaming = true
 	refresh_catalog()
+	achievement_ui.notify(awards)
 	show_feedback("all_unlocked", true, [state.unlocked.size()])
 	if not state.storage_ok:
 		show_feedback("unlock_save_error", false)
 
 func show_all_recipes() -> void:
+	recipe_origin_card = ""
 	if not state.tools_unlocked:
 		return
 	populate_recipes()
@@ -1492,7 +1633,7 @@ func recipe_matches_search(recipe: Dictionary) -> bool:
 func recipe_ingredient_tile(recipe: Dictionary, slot: String) -> PanelContainer:
 	var tile = ingredient_tile(recipe[slot], true)
 	if state.is_category(recipe[slot]):
-		var exclude = button("", func(): content_editor.open_recipe_exclusions(recipe.a, recipe.b, slot))
+		var exclude = button("", func(): exclusions_from_browser(recipe.a, recipe.b, slot))
 		exclude.name = "ExcludeRecipeCategoryButton"
 		exclude.icon = load("res://assets/filter.svg")
 		exclude.expand_icon = true
@@ -1584,7 +1725,7 @@ func create_recipe_panel(recipe: Dictionary) -> PanelContainer:
 	var header = HBoxContainer.new()
 	header.add_child(heading)
 	header.add_theme_constant_override("separation", 8)
-	var edit_button = button(t("edit"), func(): content_editor.edit_recipe(recipe.a, recipe.b))
+	var edit_button = button(t("edit"), func(): edit_recipe_from_browser(recipe.a, recipe.b))
 	edit_button.name = "EditRecipeButton"
 	edit_button.add_theme_font_size_override("font_size", 14)
 	header.add_child(edit_button)
@@ -1609,6 +1750,8 @@ func create_recipe_panel(recipe: Dictionary) -> PanelContainer:
 	return panel
 
 func request_recipe_deletion(a: String, b: String) -> void:
+	if current_screen == "card_details":
+		recipe_origin_card = cards_ui.active_id
 	pending_recipe_deletion = state.preview_recipe_deletion(a, b)
 	populate_recipe_deletion()
 	navigate("recipe_delete")
@@ -1658,7 +1801,7 @@ func populate_recipe_deletion() -> void:
 
 func cancel_recipe_deletion() -> void:
 	pending_recipe_deletion.clear()
-	navigate("recipes")
+	return_to_recipe_browser()
 
 func confirm_recipe_deletion() -> void:
 	if not pending_recipe_deletion.get("ok", false):
@@ -1678,10 +1821,11 @@ func confirm_recipe_deletion() -> void:
 			textures.erase(id)
 	refresh_catalog()
 	recipe_feedback_key = "delete_recipe_success" if state.storage_ok else "delete_recipe_progress_warning"
-	populate_recipes()
-	navigate("recipes")
+	return_to_recipe_browser()
 
 func show_category_contents(id: String) -> void:
+	if current_screen == "card_details":
+		recipe_origin_card = cards_ui.active_id
 	if not state.tools_unlocked or not state.is_category(id):
 		return
 	for child in category_details_body.get_children():
@@ -1744,3 +1888,162 @@ func populate_categories() -> void:
 			member_tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			items.add_child(member_tile)
 
+
+func active_search() -> LineEdit:
+	match current_screen:
+		"game": return search
+		"recipes": return recipe_search
+		"cards": return cards_ui.search
+		"picker": return content_editor.picker_search
+		"challenge": return challenge_ui.picker_search
+		"challenge_members": return challenge_editor.members_search
+	return null
+
+func focus_active_search(screen: String) -> void:
+	if OS.has_feature("mobile") or current_screen != screen:
+		return
+	var target = active_search()
+	if is_instance_valid(target) and target.is_visible_in_tree() and target.editable:
+		target.grab_focus()
+
+func edit_recipe_from_browser(a: String, b: String) -> void:
+	recipe_origin_card = cards_ui.active_id if current_screen == "card_details" else ""
+	content_editor.edit_recipe(a, b)
+
+func exclusions_from_browser(a: String, b: String, slot: String) -> void:
+	recipe_origin_card = cards_ui.active_id if current_screen == "card_details" else ""
+	content_editor.open_recipe_exclusions(a, b, slot)
+
+func return_to_recipe_browser() -> void:
+	if not recipe_origin_card.is_empty():
+		var id = recipe_origin_card
+		recipe_origin_card = ""
+		if state.catalog.has(id):
+			cards_ui.show_detail(id)
+		else:
+			cards_ui.open()
+	else:
+		populate_recipes()
+		navigate("recipes")
+
+func refresh_item_visuals(id: String) -> void:
+	textures.erase(id)
+	for token in tokens:
+		if token.get_meta("element") == id:
+			token.artwork.texture = texture(id)
+			token.alpha_mask = null
+			token.get_child(1).text = state.title(id)
+	refresh_catalog()
+
+func token_art_center(token: Control) -> Vector2:
+	return token.position + token.artwork.position + token.artwork.size / 2
+
+func absorb_nearby_elements() -> void:
+	if current_screen != "game" or "solar_system" not in state.completed_challenges:
+		return
+	var holes = tokens.filter(func(token): return token.get_meta("element") == "custom_black_hole" and board.get_global_rect().has_point(token.artwork.get_global_rect().get_center()) and not library.get_global_rect().has_point(token.artwork.get_global_rect().get_center()) and not token_over_trash(token))
+	if holes.is_empty():
+		return
+	for token in tokens:
+		if token.has_meta("absorption_undo") and not holes.any(func(hole): return token != hole and token_art_center(token).distance_to(token_art_center(hole)) <= BLACK_HOLE_RADIUS):
+			token.remove_meta("absorption_undo")
+	var absorbed: Array = []
+	for hole in holes:
+		if hole not in tokens or hole.has_meta("absorption_undo"):
+			continue
+		for token in tokens.duplicate():
+			if token == hole or token.has_meta("absorption_undo") or token_art_center(token).distance_to(token_art_center(hole)) > BLACK_HOLE_RADIUS:
+				continue
+			var center = token.artwork.get_global_rect().get_center()
+			if not board.get_global_rect().has_point(center) or library.get_global_rect().has_point(center) or not state.black_hole_can_absorb(token.get_meta("element")):
+				continue
+			absorbed.append({"id": token.get_meta("element"), "position": token.position, "absorbed": true})
+			animate_absorption(token, hole)
+			remove_token(token)
+	if not absorbed.is_empty():
+		if dragging != null:
+			black_hole_drag_victims.append_array(absorbed)
+			commit_undo(black_hole_drag_victims, [])
+		else:
+			commit_undo(absorbed, [])
+
+func animate_absorption(token: Control, hole: Control) -> void:
+	var image = TextureRect.new()
+	image.texture = token.artwork.texture
+	image.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	image.position = token.position + token.artwork.position
+	image.size = token.artwork.size
+	image.pivot_offset = image.size / 2
+	board.add_child(image)
+	var animation = create_tween().set_parallel(true)
+	animation.tween_property(image, "position", token_art_center(hole) - image.size / 2, 0.16)
+	animation.tween_property(image, "scale", Vector2.ZERO, 0.16)
+	animation.tween_property(image, "modulate:a", 0.0, 0.16)
+	animation.chain().tween_callback(image.queue_free)
+
+func advance_catalog_queue() -> void:
+	if catalog_pending.is_empty() and catalog_resource_jobs.is_empty():
+		return
+	var deadline = Time.get_ticks_usec() + 3000
+	for id in catalog_resource_jobs.keys():
+		var job = catalog_resource_jobs[id]
+		var status = ResourceLoader.load_threaded_get_status(job.resource)
+		if status == ResourceLoader.THREAD_LOAD_LOADED:
+			var loaded = ResourceLoader.load_threaded_get(job.resource)
+			if state.catalog.has(id) and state.catalog[id].texture == job.path:
+				textures[id] = loaded
+			catalog_resource_jobs.erase(id)
+		elif status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			catalog_resource_fallback[id] = true
+			catalog_resource_jobs.erase(id)
+	if catalog_pending.is_empty():
+		return
+	for id in catalog_pending.slice(0, 8):
+		if Time.get_ticks_usec() >= deadline or catalog_resource_jobs.size() >= 8:
+			break
+		if textures.has(id) or catalog_resource_jobs.has(id) or catalog_resource_fallback.has(id) or not state.catalog.has(id):
+			continue
+		var path: String = state.catalog[id].texture
+		var resource_path = path if path.begins_with("res://") or path.begins_with("user://") else "res://" + path
+		var resource = ElementArt.prepared_resource(resource_path, state.resolved_content_texture(resource_path))
+		if resource.is_empty() or ResourceLoader.load_threaded_request(resource, "Texture2D") != OK:
+			catalog_resource_fallback[id] = true
+		else:
+			catalog_resource_jobs[id] = {"resource": resource, "path": path}
+	var count = 0
+	while not catalog_pending.is_empty() and count < 4 and Time.get_ticks_usec() < deadline:
+		var id = catalog_pending[0]
+		if not textures.has(id) and catalog_resource_jobs.has(id):
+			break
+		catalog_pending.pop_front()
+		if not state.catalog.has(id) or id not in state.unlocked or catalog_tiles.has(id):
+			continue
+		catalog_tiles[id] = create_catalog_tile(id)
+		count += 1
+	var main_index = 0
+	var completed_index = 0
+	for id in catalog_stream_wanted:
+		if not catalog_tiles.has(id):
+			continue
+		var item = catalog_tiles[id]
+		var completed = catalog_stream_completed.has(id)
+		var target_grid = completed_grid if completed else grid
+		var index = completed_index if completed else main_index
+		if item.get_parent() != target_grid:
+			if item.get_parent() != null:
+				item.get_parent().remove_child(item)
+			target_grid.add_child(item)
+		if item.get_index() != index:
+			target_grid.move_child(item, index)
+		if completed:
+			completed_index += 1
+		else:
+			main_index += 1
+	if catalog_pending.is_empty():
+		var anchor = catalog_stream_anchor.duplicate()
+		var revision = catalog_revision
+		if collection_scroll.scroll_vertical == anchor.scroll:
+			restore_collection_scroll.call_deferred(anchor, revision)
